@@ -5,8 +5,8 @@ import java.util.ArrayList;
 public class TraningArea {
     private ArrayList<CrewMember> crewMembers;
 
-    public  TraningArea() {
-        crewMembers = new ArrayList<>();
+    public TraningArea() {
+        this.crewMembers = new ArrayList<>();
     }
 
     public void addCrewMember(CrewMember crewMember) {
@@ -16,8 +16,13 @@ public class TraningArea {
     public void removeCrewMember(CrewMember crewMember) {
         crewMembers.remove(crewMember);
     }
-    public void train(CrewMember crewMember) {
 
+    public void train(CrewMember crewMember) {
+        // This method increases the member's experience
+        crewMember.incrementTrainingSessions();
     }
 
+    public ArrayList<CrewMember> getCrewMembers() {
+        return crewMembers;
+    }
 }

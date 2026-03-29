@@ -1,23 +1,37 @@
 package com.example.projrct2;
 
 import java.util.ArrayList;
+
 public class MissonControl {
-    static int totalColonyMission;
-    public ArrayList<CrewMember> crewMembers;
+    private ArrayList<CrewMember> crewMembers;
+    private static int totalColonyMissions = 0;
 
     public MissonControl() {
-        crewMembers = new ArrayList<>();
+        this.crewMembers = new ArrayList<>();
     }
 
-    public void operation(){
+    public void addCrewMember(CrewMember crewMember) {
+        crewMembers.add(crewMember);
+    }
 
+    public void removeCrewMember(CrewMember crewMember) {
+        crewMembers.remove(crewMember);
+    }
+
+    public void launchMission(CrewMember a, CrewMember b) {
+        // Here you would implement the mission algorithm from section 1.1
+        totalColonyMissions++;
+        
+        // Example logic:
+        // Threat threat = new Threat("Asteroid Storm", 6, 2, 25);
+        // ... while loop for turns ...
     }
 
     public ArrayList<CrewMember> getCrewMembers() {
         return crewMembers;
     }
 
-    public static int getTotalColonyMission() {
-        return totalColonyMission;
+    public static int getTotalColonyMissions() {
+        return totalColonyMissions;
     }
 }

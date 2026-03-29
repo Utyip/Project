@@ -21,6 +21,7 @@ public class Threat {
         this.skill = skill;
         this.resilience = resilience;
         this.energy = energy;
+        this.energy = energy;
         this.maxEnergy = maxEnergy;
         this.hp = hp;
         this.maxHp = maxHp;
@@ -31,7 +32,11 @@ public class Threat {
     public void attack(CrewMember crewMember) {
 
     }
-    public boolean isDefeted(){
+    public void getDemage(float damage){
+
+    }
+
+    public boolean isAlive(){
         return true;
     }
 

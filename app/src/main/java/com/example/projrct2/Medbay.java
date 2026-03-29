@@ -1,15 +1,12 @@
 package com.example.projrct2;
 
 import java.util.ArrayList;
+
 public class Medbay {
     private ArrayList<CrewMember> crewMembers;
 
     public Medbay() {
-        crewMembers = new ArrayList<>();
-    }
-
-    public ArrayList<CrewMember> getCrewMembers() {
-        return crewMembers;
+        this.crewMembers = new ArrayList<>();
     }
 
     public void addCrewMember(CrewMember crewMember) {
@@ -20,12 +17,16 @@ public class Medbay {
         crewMembers.remove(crewMember);
     }
 
-    public void heal(CrewMember crewMember) {
+    public void train(CrewMember crewMember) {
+
+        applyPenalty(crewMember);
+    }
+
+    private void applyPenalty(CrewMember crewMember) {
 
     }
 
-    private void penalty(CrewMember crewMember) {
-
+    public ArrayList<CrewMember> getCrewMembers() {
+        return crewMembers;
     }
-
 }

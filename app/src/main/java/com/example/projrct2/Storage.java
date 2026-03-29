@@ -1,40 +1,56 @@
 package com.example.projrct2;
 
 import java.util.HashMap;
+import java.util.ArrayList;
 
 public class Storage {
-    private String name;
-    private HashMap<Integer, CrewMember> crewMembers;
+    private static Storage instance;
+    private HashMap<Integer, CrewMember> allMembers;
 
-    public Storage(String name) {
-        this.name = name;
-        this.crewMembers = new HashMap<>();
+    private Quarters quarters;
+    private TraningArea trainingArea;
+    private MissonControl missionControl;
+    private Medbay medbay;
+
+    private Storage() {
+        this.allMembers = new HashMap<>();
+        this.quarters = new Quarters();
+        this.trainingArea = new TraningArea();
+        this.missionControl = new MissonControl();
+        this.medbay = new Medbay();
     }
 
-    public void addCrewMember(CrewMember crewMember) {
-        crewMembers.put(crewMember.getId(), crewMember);
+    public static Storage getInstance() {
+        if (instance == null) {
+            instance = new Storage();
+        }
+        return instance;
     }
 
-    public void removeCrewMember(CrewMember crewMember) {
-        crewMembers.remove(crewMember.getName());
+    //Master Control
+    public void recruitMember(CrewMember member) {
+        allMembers.put(member.getId(), member);
+        quarters.addCrewMember(member);
     }
 
-    public CrewMember getCrewMember(int id) {
-        return crewMembers.get(id);
+    public void removeMemberPermanently(int id) {
+        CrewMember member = allMembers.get(id);
+        if (member != null) {
+            allMembers.remove(id);
+            quarters.removeCrewMember(member);
+            trainingArea.removeCrewMember(member);
+            missionControl.removeCrewMember(member);
+            medbay.removeCrewMember(member);
+        }
     }
 
-    public HashMap<Integer, CrewMember> getCrewMember() {
-
-        return crewMembers;
-    }
-
-    public HashMap<Integer, CrewMember> listCrewMembers() {
-        return crewMembers;
-    }
-
-    public void saveToFile(String filename) {
-    }
-
-    public void loadFromFile(String filename) {
+    //Getters for the Area Objects
+    public Quarters getQuarters() { return quarters; }
+    public TraningArea getTrainingArea() { return trainingArea; }
+    public MissonControl getMissionControl() { return missionControl; }
+    public Medbay getMedbay() { return medbay; }
+    
+    public ArrayList<CrewMember> getAllMembersList() {
+        return new ArrayList<>(allMembers.values());
     }
 }
