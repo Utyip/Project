@@ -8,5 +8,9 @@ public class Scientist extends CrewMember {
 
     public void analyze(Threat threat) {
         // Scientist can weaken a threat
+        threat.maxHp =- 6;
+        threat.energy =- 5;
+        threat.power =- 3;
+        threat.resilience -= 4;
     }
 }

@@ -19,6 +19,10 @@ public class TraningArea {
 
     public void train(CrewMember crewMember) {
         // This method increases the member's experience
+
+        int newExp = crewMember.getExperienceLevel() + 10;
+        crewMember.setExperienceLevel(newExp);
+
         crewMember.incrementTrainingSessions();
     }
 

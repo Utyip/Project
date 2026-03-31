@@ -7,6 +7,6 @@ public class Soldier extends CrewMember {
     }
 
     public void powerStrike(Threat threat) {
-        // Soldier deals extra damage
+        threat.hp -= 10;
     }
 }

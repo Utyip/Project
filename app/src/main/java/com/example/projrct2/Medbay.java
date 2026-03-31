@@ -17,12 +17,31 @@ public class Medbay {
         crewMembers.remove(crewMember);
     }
 
-    public void train(CrewMember crewMember) {
+    public void healToLife(CrewMember crewMember) {
+
+        // Apply's penalty to the crewmember and heals them
 
         applyPenalty(crewMember);
+
+        // Restores the energy and hp of the crewmembers to max
+        double newMaxHp = crewMember.getMaxHP();
+        double newMaxEnergy = crewMember.getMaxEnergy();
+
+        crewMember.setMaxHP(newMaxHp);
+        crewMember.setEnergy(newMaxEnergy);
+
     }
 
     private void applyPenalty(CrewMember crewMember) {
+        // Reduces the Experience, MaxHp, MaxEnergy of the crewmember
+
+        int newExp = crewMember.getExperienceLevel() - 10;
+        double newMaxHp = crewMember.getMaxHP() - 8;
+        double newMaxEnergy = crewMember.getEnergy() - 8;
+
+        crewMember.setExperienceLevel(newExp);
+        crewMember.setMaxHP(newMaxHp);
+        crewMember.setEnergy(newMaxEnergy);
 
     }
 

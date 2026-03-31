@@ -33,11 +33,14 @@ public class Threat {
 
     }
     public void getDemage(float damage){
-
+        this.hp =- damage;
     }
 
     public boolean isAlive(){
-        return true;
+        if (hp == 0) {
+            return false;
+        }
+        return  true;
     }
 
     public missionType getMissionType() {

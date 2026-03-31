@@ -6,7 +6,9 @@ public class Engineer extends CrewMember {
         super(id, name, specialization, status, skillLevel, experienceLevel, maxEnergy, energy, maxHP, hp, resilience, power, missionCompleted, victories, trainingSessionsTaken);
     }
 
-    public void repair(CrewMember teammate) {
-
+    public void giveEnergy(CrewMember teammate) {
+        // Engineer gives energy to other crew members.
+        double newEnergy = teammate.getEnergy() + 10;
+        teammate.setEnergy(newEnergy);
     }
 }

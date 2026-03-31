@@ -38,7 +38,7 @@ public abstract class CrewMember {
         this.trainingSessionsTaken = trainingSessionsTaken;
     }
 
-    // Used AI to build the getters and setters to save time:)
+    // Used AI just to build the getters and setters to save time:)
 
     public int getId() { return id; }
     public void setId(int id) { this.id = id; }
@@ -84,6 +84,8 @@ public abstract class CrewMember {
 
     public int incremenetMissionCompleted() { return missionCompleted++; }
 
+    public void incrementTrainingSessions() { trainingSessionsTaken++; }
+
     public int getVictories() { return victories; }
     public void setVictories(int victories) { this.victories = victories; }
 
@@ -91,6 +93,11 @@ public abstract class CrewMember {
     public void setTrainingSessionsTaken(int trainingSessionsTaken) { this.trainingSessionsTaken = trainingSessionsTaken; }
 
 
-    public void restoreFullEnergy() {
+    public void restoreStats() {
+
+        // Restores the energy and hp of the crewmembers to max
+        this.hp = maxHP;
+        this.energy = maxEnergy;
+
     }
 }

@@ -7,7 +7,9 @@ public class Medic extends CrewMember {
     }
 
     public void heal(CrewMember target) {
-        // Medic can restore energy to themselves or a teammate
-
+        // Medic can restore hp to themselves or a teammate
+        double newHp = target.getHp() + 10;
+        target.setHp(newHp);
     }
+
 }
