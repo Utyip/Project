@@ -1,4 +1,6 @@
-package com.example.projrct2;
+package com.example.projrct2.CrewMembers;
+
+import com.example.projrct2.Threat.Threat;
 
 public class Soldier extends CrewMember {
 

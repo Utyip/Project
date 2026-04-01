@@ -1,4 +1,4 @@
-package com.example.projrct2;
+package com.example.projrct2.CrewMembers;
 
 public class Medic extends CrewMember {
 

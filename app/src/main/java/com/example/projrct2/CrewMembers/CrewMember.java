@@ -1,4 +1,4 @@
-package com.example.projrct2;
+package com.example.projrct2.CrewMembers;
 
 public abstract class CrewMember {
 
@@ -14,12 +14,13 @@ public abstract class CrewMember {
     private double maxHP;
     private double hp;
     private int resilience;
+    private double maxPower;
     private double power;
     private int missionCompleted;
     private int victories;
     private int trainingSessionsTaken;
 
-    public CrewMember(int id, String name, String specialization, String status, int skillLevel, int experienceLevel, double maxEnergy, double energy, double maxHP, double hp, int resilience, double power, int missionCompleted, int victories, int trainingSessionsTaken) {
+    public CrewMember(int id, String name, String specialization, String status, int skillLevel, int experienceLevel, double maxEnergy, double energy, double maxHP, double hp, int resilience, double power, int missionCompleted, int victories, int trainingSessionsTaken, double maxPower) {
         this.id = id;
         idCounter++;
         this.name = name;
@@ -33,6 +34,7 @@ public abstract class CrewMember {
         this.hp = hp;
         this.resilience = resilience;
         this.power = power;
+        this.maxPower = maxPower;
         this.missionCompleted = missionCompleted;
         this.victories = victories;
         this.trainingSessionsTaken = trainingSessionsTaken;
@@ -82,7 +84,7 @@ public abstract class CrewMember {
     public int getMissionCompleted() { return missionCompleted; }
     public void setMissionCompleted(int missionCompleted) { this.missionCompleted = missionCompleted; }
 
-    public int incremenetMissionCompleted() { return missionCompleted++; }
+    public int incrementMissionCompleted() { return missionCompleted++; }
 
     public void incrementTrainingSessions() { trainingSessionsTaken++; }
 
