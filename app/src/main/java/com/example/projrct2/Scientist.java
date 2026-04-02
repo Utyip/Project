@@ -1,10 +1,37 @@
 package com.example.projrct2;
 
+import java.util.Random;
+
 public class Scientist extends CrewMember {
 
     public Scientist(int id, String name, String specialization, String status, int skillLevel, int experienceLevel, double maxEnergy, double energy, double maxHP, double hp, int resilience, double power, int missionCompleted, int victories, int trainingSessionsTaken) {
         super(id, name, specialization, status, skillLevel, experienceLevel, maxEnergy, energy, maxHP, hp, resilience, power, missionCompleted, victories, trainingSessionsTaken);
     }
+
+    public static Scientist createScientist(String name) {
+        Random random = new Random();
+        int skillLevel = random.nextInt(10) + 1;
+        int maxEnergy = 20 * skillLevel;
+        int maxHP = 8 * skillLevel;
+        return new Scientist(
+                idCounter++,
+                name,
+                "Scientist",
+                "Alive",
+                skillLevel,
+                0,
+                maxEnergy,
+                maxEnergy,
+                maxHP,
+                maxHP,
+                8,
+                8.0,
+                0,
+                0,
+                0
+        );
+    }
+
 
     public void analyze(Threat threat) {
         // Scientist can weaken a threat

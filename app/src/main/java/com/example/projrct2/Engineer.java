@@ -1,12 +1,42 @@
 package com.example.projrct2;
 
+import java.util.Random;
+
 public class Engineer extends CrewMember {
 
     public Engineer(int id, String name, String specialization, String status, int skillLevel, int experienceLevel, double maxEnergy, double energy, double maxHP, double hp, int resilience, double power, int missionCompleted, int victories, int trainingSessionsTaken) {
         super(id, name, specialization, status, skillLevel, experienceLevel, maxEnergy, energy, maxHP, hp, resilience, power, missionCompleted, victories, trainingSessionsTaken);
     }
 
-    public void repair(CrewMember teammate) {
+    public void repair(CrewMember teammate) {}
 
+    public static Engineer createEngineer(String name) {
+        Random random = new Random();
+        int skillLevel = random.nextInt(10) + 1;
+        int maxEnergy = 23 * skillLevel;
+        int maxHP = 12 * skillLevel;
+        return new Engineer(
+                idCounter++,
+                name,
+                "Engineer",
+                "Alive",
+                skillLevel,
+                0,
+                maxEnergy,
+                maxEnergy,
+                maxHP,
+                maxHP,
+                8,
+                5.0,
+                0,
+                0,
+                0
+        );
+    }
+
+    public void giveEnergy(CrewMember teammate) {
+        // Engineer gives energy to other crew members.
+        double newEnergy = teammate.getEnergy() + 10;
+        teammate.setEnergy(newEnergy);
     }
 }

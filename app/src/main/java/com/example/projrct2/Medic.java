@@ -1,5 +1,7 @@
 package com.example.projrct2;
 
+import java.util.Random;
+
 public class Medic extends CrewMember {
 
     public Medic(int id, String name, String specialization, String status, int skillLevel, int experienceLevel, double maxEnergy, double energy, double maxHP, double hp, int resilience, double power, int missionCompleted, int victories, int trainingSessionsTaken) {
@@ -8,6 +10,29 @@ public class Medic extends CrewMember {
 
     public void heal(CrewMember target) {
         // Medic can restore energy to themselves or a teammate
+    }
 
+    public static Medic createMedic(String name) {
+        Random random = new Random();
+        int skillLevel = random.nextInt(10) + 1;
+        int maxEnergy = 10 * skillLevel;
+        int maxHP = 10 * skillLevel;
+        return new Medic(
+                idCounter++,
+                name,
+                "Medic",
+                "Alive",
+                skillLevel,
+                0,
+                maxEnergy,
+                maxEnergy,
+                maxHP,
+                maxHP,
+                8,
+                5.0,
+                0,
+                0,
+                0
+        );
     }
 }
