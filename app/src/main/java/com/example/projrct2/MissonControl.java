@@ -1,6 +1,11 @@
 package com.example.projrct2;
 
 import com.example.projrct2.CrewMembers.CrewMember;
+import com.example.projrct2.CrewMembers.Engineer;
+import com.example.projrct2.CrewMembers.Medic;
+import com.example.projrct2.CrewMembers.Scientist;
+import com.example.projrct2.CrewMembers.Soldier;
+import com.example.projrct2.CrewMembers.Wizard;
 
 import java.util.ArrayList;
 

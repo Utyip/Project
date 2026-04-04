@@ -3,7 +3,7 @@ package com.example.projrct2.CrewMembers;
 public abstract class CrewMember {
 
     private int id;
-    static int idCounter;
+    public static int idCounter;
     private String name;
     private String specialization;
     private String status;
