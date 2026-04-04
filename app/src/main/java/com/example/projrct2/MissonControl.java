@@ -1,5 +1,7 @@
 package com.example.projrct2;
 
+import com.example.projrct2.CrewMembers.CrewMember;
+
 import java.util.ArrayList;
 
 public class MissonControl {
@@ -18,7 +20,7 @@ public class MissonControl {
         crewMembers.remove(crewMember);
     }
 
-    public void launchMission(CrewMember a, CrewMember b) {
+    public void launchMission(CrewMember mem1, CrewMember mem2, CrewMember mem3) {
         // Here you would implement the mission algorithm from section 1.1
         totalColonyMissions++;
         
@@ -27,11 +29,27 @@ public class MissonControl {
         // ... while loop for turns ...
     }
 
+
+
     public ArrayList<CrewMember> getCrewMembers() {
         return crewMembers;
     }
 
     public static int getTotalColonyMissions() {
         return totalColonyMissions;
+    }
+
+    public void prepareNewGame() {
+        // Clear old state
+        crewMembers.clear();
+        totalColonyMissions = 0;
+        CrewMember.idCounter = 0;
+
+        // Initialize characters
+        addCrewMember(Medic.createMedic("Pintér"));
+        addCrewMember(Soldier.createSoldier("MC Isti"));
+        addCrewMember(Engineer.createEngineer("b"));
+        addCrewMember(Scientist.createScientist("a"));
+        addCrewMember(Wizard.createWizard("b"));
     }
 }

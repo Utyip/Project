@@ -1,4 +1,4 @@
-package com.example.projrct2;
+package com.example.projrct2.CrewMembers;
 
 public abstract class CrewMember {
 
@@ -14,12 +14,13 @@ public abstract class CrewMember {
     private double maxHP;
     private double hp;
     private int resilience;
+    private double maxPower;
     private double power;
     private int missionCompleted;
     private int victories;
     private int trainingSessionsTaken;
 
-    public CrewMember(int id, String name, String specialization, String status, int skillLevel, int experienceLevel, double maxEnergy, double energy, double maxHP, double hp, int resilience, double power, int missionCompleted, int victories, int trainingSessionsTaken) {
+    public CrewMember(int id, String name, String specialization, String status, int skillLevel, int experienceLevel, double maxEnergy, double energy, double maxHP, double hp, int resilience, double power, int missionCompleted, int victories, int trainingSessionsTaken, double maxPower) {
         this.id = id;
         idCounter++;
         this.name = name;
@@ -33,12 +34,13 @@ public abstract class CrewMember {
         this.hp = hp;
         this.resilience = resilience;
         this.power = power;
+        this.maxPower = maxPower;
         this.missionCompleted = missionCompleted;
         this.victories = victories;
         this.trainingSessionsTaken = trainingSessionsTaken;
     }
 
-    // Used AI to build the getters and setters to save time:)
+    // Used AI just to build the getters and setters to save time:)
 
     public int getId() { return id; }
     public void setId(int id) { this.id = id; }
@@ -84,6 +86,8 @@ public abstract class CrewMember {
 
     public int incrementMissionCompleted() { return missionCompleted++; }
 
+    public void incrementTrainingSessions() { trainingSessionsTaken++; }
+
     public int getVictories() { return victories; }
     public void setVictories(int victories) { this.victories = victories; }
 
@@ -91,6 +95,11 @@ public abstract class CrewMember {
     public void setTrainingSessionsTaken(int trainingSessionsTaken) { this.trainingSessionsTaken = trainingSessionsTaken; }
     public void incrementTrainingSessionsTaken() {this.trainingSessionsTaken++;}
 
-    public void restoreFullEnergy() {
+    public void restoreStats() {
+
+        // Restores the energy and hp of the crewmembers to max
+        this.hp = maxHP;
+        this.energy = maxEnergy;
+
     }
 }
