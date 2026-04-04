@@ -4,12 +4,14 @@ import java.util.Random;
 
 public class Medic extends CrewMember {
 
-    public Medic(int id, String name, String specialization, String status, int skillLevel, int experienceLevel, double maxEnergy, double energy, double maxHP, double hp, int resilience, double power, int missionCompleted, int victories, int trainingSessionsTaken) {
-        super(id, name, specialization, status, skillLevel, experienceLevel, maxEnergy, energy, maxHP, hp, resilience, power, missionCompleted, victories, trainingSessionsTaken);
+    public Medic(int id, String name, String specialization, String status, int skillLevel, int experienceLevel, double maxEnergy, double energy, double maxHP, double hp, int resilience, double power, int missionCompleted, int victories, int trainingSessionsTaken, double maxPower) {
+        super(id, name, specialization, status, skillLevel, experienceLevel, maxEnergy, energy, maxHP, hp, resilience, power, missionCompleted, victories, trainingSessionsTaken, maxPower);
     }
 
     public void heal(CrewMember target) {
-        // Medic can restore energy to themselves or a teammate
+        // Medic can restore hp to themselves or a teammate
+        double newHp = target.getHp() + 10;
+        target.setHp(newHp);
     }
 
     public static Medic createMedic(String name) {
@@ -32,11 +34,8 @@ public class Medic extends CrewMember {
                 5.0,
                 0,
                 0,
-                0
+                0,
+                5.0 // maxPower
         );
-        // Medic can restore hp to themselves or a teammate
-        double newHp = target.getHp() + 10;
-        target.setHp(newHp);
     }
-
 }

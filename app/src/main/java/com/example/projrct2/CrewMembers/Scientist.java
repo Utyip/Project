@@ -6,8 +6,8 @@ import java.util.Random;
 
 public class Scientist extends CrewMember {
 
-    public Scientist(int id, String name, String specialization, String status, int skillLevel, int experienceLevel, double maxEnergy, double energy, double maxHP, double hp, int resilience, double power, int missionCompleted, int victories, int trainingSessionsTaken) {
-        super(id, name, specialization, status, skillLevel, experienceLevel, maxEnergy, energy, maxHP, hp, resilience, power, missionCompleted, victories, trainingSessionsTaken);
+    public Scientist(int id, String name, String specialization, String status, int skillLevel, int experienceLevel, double maxEnergy, double energy, double maxHP, double hp, int resilience, double power, int missionCompleted, int victories, int trainingSessionsTaken, double maxPower) {
+        super(id, name, specialization, status, skillLevel, experienceLevel, maxEnergy, energy, maxHP, hp, resilience, power, missionCompleted, victories, trainingSessionsTaken, maxPower);
     }
 
     public static Scientist createScientist(String name) {
@@ -30,16 +30,17 @@ public class Scientist extends CrewMember {
                 8.0,
                 0,
                 0,
-                0
+                0,
+                8.0 // maxPower
         );
     }
 
 
     public void analyze(Threat threat) {
         // Scientist can weaken a threat
-        threat.maxHp =- 6;
-        threat.energy =- 5;
-        threat.power =- 3;
+        threat.hp -= 6;
+        threat.energy -= 5;
+        threat.power -= 3;
         threat.resilience -= 4;
     }
 }
