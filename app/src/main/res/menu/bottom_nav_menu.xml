@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/nav_home"
+        android:icon="@android:drawable/ic_menu_today"
+        android:title="Control" />
+    <item
+        android:id="@+id/nav_quarters"
+        android:icon="@android:drawable/ic_menu_myplaces"
+        android:title="Quarters" />
+    <item
+        android:id="@+id/nav_medbay"
+        android:icon="@android:drawable/ic_menu_add"
+        android:title="Medbay" />
+    <item
+        android:id="@+id/nav_training"
+        android:icon="@android:drawable/ic_menu_edit"
+        android:title="Training Center" />
+</menu>
