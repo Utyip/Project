@@ -19,7 +19,7 @@ public class TraningArea {
 
     public void train(CrewMember crewMember) {
         // This method increases the member's experience
-        crewMember.incrementTrainingSessions();
+        crewMember.incrementTrainingSessionsTaken();
     }
 
     public ArrayList<CrewMember> getCrewMembers() {

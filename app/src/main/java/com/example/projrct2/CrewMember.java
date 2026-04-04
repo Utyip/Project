@@ -82,14 +82,14 @@ public abstract class CrewMember {
     public int getMissionCompleted() { return missionCompleted; }
     public void setMissionCompleted(int missionCompleted) { this.missionCompleted = missionCompleted; }
 
-    public int incremenetMissionCompleted() { return missionCompleted++; }
+    public int incrementMissionCompleted() { return missionCompleted++; }
 
     public int getVictories() { return victories; }
     public void setVictories(int victories) { this.victories = victories; }
 
     public int getTrainingSessionsTaken() { return trainingSessionsTaken; }
     public void setTrainingSessionsTaken(int trainingSessionsTaken) { this.trainingSessionsTaken = trainingSessionsTaken; }
-
+    public void incrementTrainingSessionsTaken() {this.trainingSessionsTaken++;}
 
     public void restoreFullEnergy() {
     }
