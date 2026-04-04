@@ -1,5 +1,7 @@
 package com.example.projrct2;
 
+import com.example.projrct2.CrewMembers.CrewMember;
+
 import java.util.ArrayList;
 
 public class TraningArea {
@@ -19,6 +21,10 @@ public class TraningArea {
 
     public void train(CrewMember crewMember) {
         // This method increases the member's experience
+
+        int newExp = crewMember.getExperienceLevel() + 10;
+        crewMember.setExperienceLevel(newExp);
+
         crewMember.incrementTrainingSessions();
     }
 

@@ -1,14 +1,16 @@
-package com.example.projrct2;
+package com.example.projrct2.Threat;
+
+import com.example.projrct2.CrewMembers.CrewMember;
 
 public class Threat {
     String name;
     float skill;
-    int resilience;
-    float energy;
+    public int resilience;
+    public float energy;
     float maxEnergy;
     float hp;
-    float maxHp;
-    float power;
+    public float maxHp;
+    public float power;
 
     enum missionType {
         MONSTER,
@@ -16,28 +18,30 @@ public class Threat {
     }
     missionType missionType;
 
-    public Threat(String name, float skill, int resilience, float energy, float maxEnergy, float hp, float maxHp, float power, missionType missionType) {
+    public Threat(String name, float skill, int resilience, float energy, float maxEnergy, float hp, float maxHp, float power) {
         this.name = name;
         this.skill = skill;
         this.resilience = resilience;
-        this.energy = energy;
         this.energy = energy;
         this.maxEnergy = maxEnergy;
         this.hp = hp;
         this.maxHp = maxHp;
         this.power = power;
-        this.missionType = missionType.MONSTER;;
+        //this.missionType = missionType.MONSTER;;
     }
 
     public void attack(CrewMember crewMember) {
 
     }
-    public void getDemage(float damage){
-
+    public void getDamage(float damage){
+        this.hp =- damage;
     }
 
     public boolean isAlive(){
-        return true;
+        if (hp == 0) {
+            return false;
+        }
+        return  true;
     }
 
     public missionType getMissionType() {

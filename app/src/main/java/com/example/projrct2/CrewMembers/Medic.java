@@ -1,4 +1,4 @@
-package com.example.projrct2;
+package com.example.projrct2.CrewMembers;
 
 import java.util.Random;
 
@@ -34,5 +34,9 @@ public class Medic extends CrewMember {
                 0,
                 0
         );
+        // Medic can restore hp to themselves or a teammate
+        double newHp = target.getHp() + 10;
+        target.setHp(newHp);
     }
+
 }

@@ -1,22 +1,24 @@
-package com.example.projrct2;
+package com.example.projrct2.CrewMembers;
+
+import com.example.projrct2.Threat.Threat;
 
 import java.util.Random;
 
-public class Scientist extends CrewMember {
+public class Soldier extends CrewMember {
 
-    public Scientist(int id, String name, String specialization, String status, int skillLevel, int experienceLevel, double maxEnergy, double energy, double maxHP, double hp, int resilience, double power, int missionCompleted, int victories, int trainingSessionsTaken) {
+    public Soldier(int id, String name, String specialization, String status, int skillLevel, int experienceLevel, double maxEnergy, double energy, double maxHP, double hp, int resilience, double power, int missionCompleted, int victories, int trainingSessionsTaken) {
         super(id, name, specialization, status, skillLevel, experienceLevel, maxEnergy, energy, maxHP, hp, resilience, power, missionCompleted, victories, trainingSessionsTaken);
     }
 
-    public static Scientist createScientist(String name) {
+    public static Soldier createSoldier(String name) {
         Random random = new Random();
         int skillLevel = random.nextInt(10) + 1;
         int maxEnergy = 20 * skillLevel;
-        int maxHP = 8 * skillLevel;
-        return new Scientist(
+        int maxHP = 20 * skillLevel;
+        return new Soldier(
                 idCounter++,
                 name,
-                "Scientist",
+                "Soldier",
                 "Alive",
                 skillLevel,
                 0,
@@ -25,15 +27,14 @@ public class Scientist extends CrewMember {
                 maxHP,
                 maxHP,
                 8,
-                8.0,
+                10.0,
                 0,
                 0,
                 0
         );
     }
-
-
-    public void analyze(Threat threat) {
-        // Scientist can weaken a threat
+    public void powerStrike(Threat threat) {
+        threat.hp -= 10;
     }
+
 }

@@ -1,5 +1,7 @@
 package com.example.projrct2;
 
+import com.example.projrct2.CrewMembers.CrewMember;
+
 import java.util.ArrayList;
 
 public class MissonControl {
@@ -26,6 +28,8 @@ public class MissonControl {
         // Threat threat = new Threat("Asteroid Storm", 6, 2, 25);
         // ... while loop for turns ...
     }
+
+
 
     public ArrayList<CrewMember> getCrewMembers() {
         return crewMembers;

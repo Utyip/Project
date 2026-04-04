@@ -1,5 +1,7 @@
 package com.example.projrct2;
 
+import com.example.projrct2.CrewMembers.CrewMember;
+
 import java.util.ArrayList;
 
 public class Quarters {
@@ -11,7 +13,7 @@ public class Quarters {
 
     public void addCrewMember(CrewMember crewMember) {
         // When entering quarters, they automatically restore energy
-        crewMember.restoreFullEnergy();
+        crewMember.restoreStats();
         crewMembers.add(crewMember);
     }
 
@@ -22,4 +24,7 @@ public class Quarters {
     public ArrayList<CrewMember> getCrewMembers() {
         return crewMembers;
     }
+
+    //public ArrayList<CrewMember> createNewGame() {  }
+
 }
