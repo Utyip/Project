@@ -8,7 +8,7 @@ public class Threat {
     public int resilience;
     public float energy;
     float maxEnergy;
-    public float hp;
+    public double hp;
     public float maxHp;
     public float power;
 
@@ -53,7 +53,7 @@ public class Threat {
         return energy;
     }
 
-    public float getHp() {
+    public double getHp() {
         return hp;
     }
 

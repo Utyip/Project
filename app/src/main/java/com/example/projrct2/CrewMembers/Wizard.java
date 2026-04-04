@@ -1,5 +1,7 @@
 package com.example.projrct2.CrewMembers;
 
+import com.example.projrct2.Threat.Threat;
+
 import java.util.Random;
 
 public class Wizard extends CrewMember {
@@ -32,4 +34,9 @@ public class Wizard extends CrewMember {
                 5.0 // maxPower
         );
     }
+
+    public void weakenThreat(Threat threat) {
+        threat.power =- 6;
+    }
+
 }
