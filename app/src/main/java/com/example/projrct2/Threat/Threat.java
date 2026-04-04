@@ -8,15 +8,15 @@ public class Threat {
     public int resilience;
     public float energy;
     float maxEnergy;
-    float hp;
+    public float hp;
     public float maxHp;
     public float power;
 
-    enum missionType {
+    public enum MissionType {
         MONSTER,
-        dungeon,
+        DUNGEON,
     }
-    missionType missionType;
+    MissionType missionType;
 
     public Threat(String name, float skill, int resilience, float energy, float maxEnergy, float hp, float maxHp, float power) {
         this.name = name;
@@ -27,14 +27,15 @@ public class Threat {
         this.hp = hp;
         this.maxHp = maxHp;
         this.power = power;
-        //this.missionType = missionType.MONSTER;;
     }
 
     public void attack(CrewMember crewMember) {
-
+        // Logic for threat attacking a crew member
     }
-    public void getDamage(float damage){
-        this.hp =- damage;
+
+    public void takeDamage(float damage){
+        this.hp -= damage;
+        if (this.hp < 0) this.hp = 0;
     }
 
     public boolean isAlive(){
@@ -44,7 +45,7 @@ public class Threat {
         return  true;
     }
 
-    public missionType getMissionType() {
+    public MissionType getMissionType() {
         return missionType;
     }
 
