@@ -3,6 +3,9 @@ package com.example.projrct2.Screens;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.MenuItem;
+import android.view.View;
+import android.widget.Button;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
@@ -17,11 +20,13 @@ import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.android.material.navigation.NavigationBarView;
 
 import java.util.ArrayList;
+import java.util.List;
 
 public class MissionControlActivity extends AppCompatActivity {
 
     private MissonControl missionControl;
     private Quarters quarters;
+    private Storage storage;
     private CrewListFragment crewListFragment;
 
     @Override
@@ -33,6 +38,30 @@ public class MissionControlActivity extends AppCompatActivity {
         setupFragment();
         setupNavigation();
 
+        Button sendToMissionButton = findViewById(R.id.send_to_mission_button);
+        sendToMissionButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                sendToMission();
+            }
+        });
+
+    }
+
+    private void sendToMission() {
+        if (crewListFragment == null) return;
+        List<CrewMember> selected = crewListFragment.getSelectedCrew();
+        if (selected.isEmpty()) {
+            Toast.makeText(this, "Select members first!", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        for (CrewMember member : selected) {
+            Storage.getInstance().moveToMission(member.getId());
+        }
+
+        setupFragment();
+        Toast.makeText(this, "Moved to Mission", Toast.LENGTH_SHORT).show();
     }
 
     private void setupFragment() {
