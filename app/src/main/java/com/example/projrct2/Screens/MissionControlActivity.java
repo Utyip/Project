@@ -11,6 +11,7 @@ import com.example.projrct2.CrewMembers.CrewMember;
 import com.example.projrct2.Fragments.CrewListFragment;
 import com.example.projrct2.MissonControl;
 import com.example.projrct2.R;
+import com.example.projrct2.Storage;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.android.material.navigation.NavigationBarView;
 
@@ -26,9 +27,7 @@ public class MissionControlActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_control);
 
-        missionControl = new MissonControl();
-        missionControl.prepareNewGame();
-
+        missionControl = Storage.getInstance().getMissionControl();
         setupFragment();
         setupNavigation();
 
