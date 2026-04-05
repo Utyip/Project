@@ -35,20 +35,14 @@ public class TrainingActivity extends AppCompatActivity {
 
         setupFragment();
 
-        Button btnTrain = findViewById(R.id.btnTrain);
-        btnTrain.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                trainSelectedMembers();
-            }
-        });
 
         setupNavigation();
     }
 
     private void setupFragment() {
         ArrayList<CrewMember> members = trainingArea.getCrewMembers();
-        crewListFragment = CrewListFragment.newInstance(members);
+        crewListFragment = CrewListFragment.newInstance(members, false, 0);
+
         getSupportFragmentManager().beginTransaction()
                 .replace(R.id.fragment_container, crewListFragment)
                 .commit();

@@ -5,6 +5,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.CheckBox;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
@@ -21,9 +22,20 @@ public class CrewAdapter extends RecyclerView.Adapter<CrewAdapter.CrewViewHolder
 
     private List<CrewMember> crewList;
     private Set<CrewMember> selectedMembers = new HashSet<>();
+    private boolean selectionEnabled = true;
+    private int maxSelection = -1; // -1 means no limit
 
     public CrewAdapter(List<CrewMember> crewList) {
         this.crewList = crewList;
+    }
+
+    public void setSelectionEnabled(boolean selectionEnabled) {
+        this.selectionEnabled = selectionEnabled;
+        notifyDataSetChanged();
+    }
+
+    public void setMaxSelection(int maxSelection) {
+        this.maxSelection = maxSelection;
     }
 
     @NonNull
@@ -41,16 +53,27 @@ public class CrewAdapter extends RecyclerView.Adapter<CrewAdapter.CrewViewHolder
         holder.tvStats.setText(String.format("HP: %.0f/%.0f | Energy: %.0f/%.0f", 
                 member.getHp(), member.getMaxHP(), member.getEnergy(), member.getMaxEnergy()));
 
-        // Handle Checkbox
-        holder.cbSelect.setOnCheckedChangeListener(null);
-        holder.cbSelect.setChecked(selectedMembers.contains(member));
-        holder.cbSelect.setOnCheckedChangeListener((buttonView, isChecked) -> {
-            if (isChecked) {
-                selectedMembers.add(member);
-            } else {
-                selectedMembers.remove(member);
-            }
-        });
+        if (selectionEnabled) {
+            holder.cbSelect.setVisibility(View.VISIBLE);
+            holder.cbSelect.setOnCheckedChangeListener(null);
+            holder.cbSelect.setChecked(selectedMembers.contains(member));
+            
+            holder.cbSelect.setOnClickListener(v -> {
+                boolean isChecked = holder.cbSelect.isChecked();
+                if (isChecked) {
+                    if (maxSelection > 0 && selectedMembers.size() >= maxSelection) {
+                        holder.cbSelect.setChecked(false);
+                        Toast.makeText(v.getContext(), "Limit reached! Only " + maxSelection + " can be selected.", Toast.LENGTH_SHORT).show();
+                    } else {
+                        selectedMembers.add(member);
+                    }
+                } else {
+                    selectedMembers.remove(member);
+                }
+            });
+        } else {
+            holder.cbSelect.setVisibility(View.GONE);
+        }
     }
 
     @Override

@@ -4,8 +4,8 @@ import java.util.Random;
 
 public class Engineer extends CrewMember {
 
-    public Engineer(int id, String name, String specialization, String status, int skillLevel, int experienceLevel, double maxEnergy, double energy, double maxHP, double hp, int resilience, double power, int missionCompleted, int victories, int trainingSessionsTaken, double maxPower) {
-        super(id, name, specialization, status, skillLevel, experienceLevel, maxEnergy, energy, maxHP, hp, resilience, power, missionCompleted, victories, trainingSessionsTaken, maxPower);
+    public Engineer(int id, String name, String specialization, String status, int skillLevel, int experienceLevel, double maxEnergy, double energy, double maxHP, double hp, int resilience, double power, int missionCompleted, int victories, int trainingSessionsTaken, double maxPower, int pause) {
+        super(id, name, specialization, status, skillLevel, experienceLevel, maxEnergy, energy, maxHP, hp, resilience, power, missionCompleted, victories, trainingSessionsTaken, maxPower, pause);
     }
 
     public void repair(CrewMember teammate) {}
@@ -31,7 +31,8 @@ public class Engineer extends CrewMember {
                 0,
                 0,
                 0,
-                5.0 // maxPower
+                5.0,
+                0
         );
     }
 

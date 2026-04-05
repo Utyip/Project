@@ -37,7 +37,7 @@ public class MissionControlActivity extends AppCompatActivity {
 
     private void setupFragment() {
         ArrayList<CrewMember> allMembers = quarters.getCrewMembers();
-        crewListFragment = CrewListFragment.newInstance(allMembers);
+        crewListFragment = CrewListFragment.newInstance(allMembers, true, 4);
         getSupportFragmentManager().beginTransaction()
                 .replace(R.id.fragment_container, crewListFragment)
                 .commit();

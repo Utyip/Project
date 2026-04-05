@@ -21,8 +21,10 @@ public abstract class CrewMember implements Serializable {
     private int missionCompleted;
     private int victories;
     private int trainingSessionsTaken;
+    private int pause;
 
-    public CrewMember(int id, String name, String specialization, String status, int skillLevel, int experienceLevel, double maxEnergy, double energy, double maxHP, double hp, int resilience, double power, int missionCompleted, int victories, int trainingSessionsTaken, double maxPower) {
+
+    public CrewMember(int id, String name, String specialization, String status, int skillLevel, int experienceLevel, double maxEnergy, double energy, double maxHP, double hp, int resilience, double power, int missionCompleted, int victories, int trainingSessionsTaken, double maxPower, int pause) {
         this.id = id;
         idCounter++;
         this.name = name;
@@ -40,6 +42,7 @@ public abstract class CrewMember implements Serializable {
         this.missionCompleted = missionCompleted;
         this.victories = victories;
         this.trainingSessionsTaken = trainingSessionsTaken;
+        this.pause=pause;
     }
 
     public int getId() { return id; }
@@ -94,6 +97,10 @@ public abstract class CrewMember implements Serializable {
     public int getTrainingSessionsTaken() { return trainingSessionsTaken; }
     public void setTrainingSessionsTaken(int trainingSessionsTaken) { this.trainingSessionsTaken = trainingSessionsTaken; }
     public void incrementTrainingSessionsTaken() {this.trainingSessionsTaken++;}
+
+    public void setPause(int pause) {
+        this.pause = pause;
+    }
 
     public void restoreStats() {
         this.hp = maxHP;

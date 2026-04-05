@@ -35,20 +35,13 @@ public class MedbayActivity extends AppCompatActivity {
 
         setupFragment();
 
-        Button btnHeal = findViewById(R.id.btnHeal);
-        btnHeal.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                healSelectedMembers();
-            }
-        });
 
         setupNavigation();
     }
 
     private void setupFragment() {
         ArrayList<CrewMember> medbayMembers = medbay.getCrewMembers();
-        crewListFragment = CrewListFragment.newInstance(new ArrayList<>(medbayMembers));
+        crewListFragment = CrewListFragment.newInstance(new ArrayList<>(medbayMembers), false, 0);
         
         getSupportFragmentManager().beginTransaction()
                 .replace(R.id.fragment_container, crewListFragment)

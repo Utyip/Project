@@ -64,7 +64,7 @@ public class QuartersActivity extends AppCompatActivity {
 
     private void setupFragment() {
         ArrayList<CrewMember> members = quarters.getCrewMembers();
-        crewListFragment = CrewListFragment.newInstance(members);
+        crewListFragment = CrewListFragment.newInstance(members, true, -1    );
         getSupportFragmentManager().beginTransaction()
                 .replace(R.id.fragment_container, crewListFragment)
                 .commit();
