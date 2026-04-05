@@ -53,6 +53,8 @@ public class Storage {
         CrewMember member = allMembers.get(id);
         if (member != null) {
             removeFromAllAreas(member);
+            int mis=missionControl.getTotalColonyMissions();
+            member.setPause(mis+2);
             trainingArea.addCrewMember(member);
         }
     }
@@ -61,6 +63,8 @@ public class Storage {
         CrewMember member = allMembers.get(id);
         if (member != null) {
             removeFromAllAreas(member);
+            int mis=missionControl.getTotalColonyMissions();
+            member.setPause(mis+2);
             medbay.addCrewMember(member);
         }
     }
