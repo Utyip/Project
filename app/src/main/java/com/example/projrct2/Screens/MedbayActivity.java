@@ -47,7 +47,7 @@ public class MedbayActivity extends AppCompatActivity {
     }
 
     private void setupFragment() {
-        ArrayList<CrewMember> medbayMembers = medbay.getCrewMembers(
+        ArrayList<CrewMember> medbayMembers = medbay.getCrewMembers();
         crewListFragment = CrewListFragment.newInstance(new ArrayList<>(medbayMembers));
         
         getSupportFragmentManager().beginTransaction()
