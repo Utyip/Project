@@ -12,8 +12,9 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.projrct2.CrewMembers.CrewMember;
 import com.example.projrct2.Fragments.CrewListFragment;
-import com.example.projrct2.MissonControl;
+import com.example.projrct2.Quarters;
 import com.example.projrct2.R;
+import com.example.projrct2.Storage;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.android.material.navigation.NavigationBarView;
 
@@ -22,7 +23,7 @@ import java.util.List;
 
 public class QuartersActivity extends AppCompatActivity {
 
-    private MissonControl missionControl;
+    private Quarters quarters;
     private CrewListFragment crewListFragment;
 
     @Override
@@ -30,8 +31,7 @@ public class QuartersActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_quarters);
 
-        missionControl = new MissonControl();
-        missionControl.prepareNewGame();
+        quarters = Storage.getInstance().getQuarters();
 
         setupFragment();
 
@@ -55,8 +55,8 @@ public class QuartersActivity extends AppCompatActivity {
     }
 
     private void setupFragment() {
-        ArrayList<CrewMember> allMembers = missionControl.getCrewMembers();
-        crewListFragment = CrewListFragment.newInstance(allMembers);
+        ArrayList<CrewMember> members = quarters.getCrewMembers();
+        crewListFragment = CrewListFragment.newInstance(members);
         getSupportFragmentManager().beginTransaction()
                 .replace(R.id.fragment_container, crewListFragment)
                 .commit();
@@ -84,13 +84,13 @@ public class QuartersActivity extends AppCompatActivity {
             Toast.makeText(this, "Select members first!", Toast.LENGTH_SHORT).show();
             return;
         }
-
-        // Convert to ArrayList to send via Intent
-        ArrayList<CrewMember> selectedList = new ArrayList<>(selected);
         
-        Intent intent = new Intent(this, MedbayActivity.class);
-        intent.putExtra("medbay_crew", selectedList);
-        startActivity(intent);
+        for (CrewMember member : selected) {
+            Storage.getInstance().moveToMedbay(member.getId());
+        }
+        
+        setupFragment();
+        Toast.makeText(this, "Moved to Medbay", Toast.LENGTH_SHORT).show();
     }
 
     private void setupNavigation() {

@@ -1,11 +1,6 @@
 package com.example.projrct2;
 
 import com.example.projrct2.CrewMembers.CrewMember;
-import com.example.projrct2.CrewMembers.Engineer;
-import com.example.projrct2.CrewMembers.Medic;
-import com.example.projrct2.CrewMembers.Scientist;
-import com.example.projrct2.CrewMembers.Soldier;
-import com.example.projrct2.CrewMembers.Wizard;
 
 import java.util.ArrayList;
 
@@ -34,8 +29,6 @@ public class MissonControl {
         // ... while loop for turns ...
     }
 
-
-
     public ArrayList<CrewMember> getCrewMembers() {
         return crewMembers;
     }
@@ -44,17 +37,7 @@ public class MissonControl {
         return totalColonyMissions;
     }
 
-    public void prepareNewGame() {
-        // Clear old state
-        crewMembers.clear();
-        totalColonyMissions = 0;
-        CrewMember.idCounter = 0;
-
-        // Initialize characters
-        addCrewMember(Medic.createMedic("Pintér"));
-        addCrewMember(Soldier.createSoldier("MC Isti"));
-        addCrewMember(Engineer.createEngineer("b"));
-        addCrewMember(Scientist.createScientist("a"));
-        addCrewMember(Wizard.createWizard("b"));
+    public static void setTotalColonyMissions(int total) {
+        totalColonyMissions = total;
     }
 }

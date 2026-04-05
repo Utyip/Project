@@ -34,19 +34,64 @@ public class Storage {
         allMembers.put(member.getId(), member);
         quarters.addCrewMember(member);
     }
+    // Moving Logic
+    private void removeFromAllAreas(CrewMember member) {
+        quarters.removeCrewMember(member);
+        trainingArea.removeCrewMember(member);
+        missionControl.removeCrewMember(member);
+        medbay.removeCrewMember(member);
+    }
+    public void moveToQuarters(int id) {
+        CrewMember member = allMembers.get(id);
+        if (member != null) {
+            removeFromAllAreas(member);
+            quarters.addCrewMember(member);
+        }
+    }
+
+    public void moveToTraining(int id) {
+        CrewMember member = allMembers.get(id);
+        if (member != null) {
+            removeFromAllAreas(member);
+            trainingArea.addCrewMember(member);
+        }
+    }
+
+    public void moveToMedbay(int id) {
+        CrewMember member = allMembers.get(id);
+        if (member != null) {
+            removeFromAllAreas(member);
+            medbay.addCrewMember(member);
+        }
+    }
+
+    public void moveToMission(int id) {
+        CrewMember member = allMembers.get(id);
+        if (member != null) {
+            removeFromAllAreas(member);
+            missionControl.addCrewMember(member);
+        }
+    }
+
+
 
     public void removeMemberPermanently(int id) {
         CrewMember member = allMembers.get(id);
         if (member != null) {
+            removeFromAllAreas(member);
             allMembers.remove(id);
-            quarters.removeCrewMember(member);
-            trainingArea.removeCrewMember(member);
-            missionControl.removeCrewMember(member);
-            medbay.removeCrewMember(member);
         }
     }
 
-    //Getters for the Area Objects
+    public void clearAll() {
+        allMembers.clear();
+        quarters.getCrewMembers().clear();
+        trainingArea.getCrewMembers().clear();
+        missionControl.getCrewMembers().clear();
+        medbay.getCrewMembers().clear();
+    }
+
+    // Getters for the Area Objects
     public Quarters getQuarters() { return quarters; }
     public TraningArea getTrainingArea() { return trainingArea; }
     public MissonControl getMissionControl() { return missionControl; }

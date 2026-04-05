@@ -32,8 +32,6 @@ public class TrainingActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_training);
 
-        missionControl = new MissonControl();
-        missionControl.prepareNewGame();
         trainingArea = new TraningArea();
 
         setupFragment();
