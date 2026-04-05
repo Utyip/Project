@@ -12,8 +12,8 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.projrct2.CrewMembers.CrewMember;
 import com.example.projrct2.Fragments.CrewListFragment;
-import com.example.projrct2.MissonControl;
 import com.example.projrct2.R;
+import com.example.projrct2.Storage;
 import com.example.projrct2.TraningArea;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.android.material.navigation.NavigationBarView;
@@ -23,7 +23,6 @@ import java.util.List;
 
 public class TrainingActivity extends AppCompatActivity {
 
-    private MissonControl missionControl;
     private TraningArea trainingArea;
     private CrewListFragment crewListFragment;
 
@@ -32,7 +31,7 @@ public class TrainingActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_training);
 
-        trainingArea = new TraningArea();
+        trainingArea = Storage.getInstance().getTrainingArea();
 
         setupFragment();
 
@@ -48,8 +47,8 @@ public class TrainingActivity extends AppCompatActivity {
     }
 
     private void setupFragment() {
-        ArrayList<CrewMember> allMembers = missionControl.getCrewMembers();
-        crewListFragment = CrewListFragment.newInstance(allMembers);
+        ArrayList<CrewMember> members = trainingArea.getCrewMembers();
+        crewListFragment = CrewListFragment.newInstance(members);
         getSupportFragmentManager().beginTransaction()
                 .replace(R.id.fragment_container, crewListFragment)
                 .commit();

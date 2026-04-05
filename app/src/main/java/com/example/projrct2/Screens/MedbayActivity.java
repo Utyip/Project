@@ -47,11 +47,12 @@ public class MedbayActivity extends AppCompatActivity {
     }
 
     private void setupFragment() {
-        ArrayList<CrewMember> medbayMembers = medbay.getCrewMembers();
-        crewListFragment = CrewListFragment.newInstance(medbayMembers);
+        ArrayList<CrewMember> medbayMembers = medbay.getCrewMembers(
+        crewListFragment = CrewListFragment.newInstance(new ArrayList<>(medbayMembers));
+        
         getSupportFragmentManager().beginTransaction()
                 .replace(R.id.fragment_container, crewListFragment)
-                .commit();
+                .commitAllowingStateLoss();
     }
 
     private void healSelectedMembers() {

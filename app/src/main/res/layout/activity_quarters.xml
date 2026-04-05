@@ -62,6 +62,11 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Send to Medbay" />
+        <Button
+            android:id="@+id/btnSendToTraining"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Send to Training area" />
     </LinearLayout>
 
     <com.google.android.material.bottomnavigation.BottomNavigationView

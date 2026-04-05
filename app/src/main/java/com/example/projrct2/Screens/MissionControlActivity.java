@@ -10,6 +10,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import com.example.projrct2.CrewMembers.CrewMember;
 import com.example.projrct2.Fragments.CrewListFragment;
 import com.example.projrct2.MissonControl;
+import com.example.projrct2.Quarters;
 import com.example.projrct2.R;
 import com.example.projrct2.Storage;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
@@ -20,6 +21,7 @@ import java.util.ArrayList;
 public class MissionControlActivity extends AppCompatActivity {
 
     private MissonControl missionControl;
+    private Quarters quarters;
     private CrewListFragment crewListFragment;
 
     @Override
@@ -27,14 +29,14 @@ public class MissionControlActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_control);
 
-        missionControl = Storage.getInstance().getMissionControl();
+        quarters = Storage.getInstance().getQuarters();
         setupFragment();
         setupNavigation();
 
     }
 
     private void setupFragment() {
-        ArrayList<CrewMember> allMembers = missionControl.getCrewMembers();
+        ArrayList<CrewMember> allMembers = quarters.getCrewMembers();
         crewListFragment = CrewListFragment.newInstance(allMembers);
         getSupportFragmentManager().beginTransaction()
                 .replace(R.id.fragment_container, crewListFragment)

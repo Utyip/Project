@@ -51,6 +51,14 @@ public class QuartersActivity extends AppCompatActivity {
             }
         });
 
+        Button btnSendToTraining = findViewById(R.id.btnSendToTraining);
+        btnSendToTraining.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                sendToTraining();
+            }
+        });
+
         setupNavigation();
     }
 
@@ -84,13 +92,29 @@ public class QuartersActivity extends AppCompatActivity {
             Toast.makeText(this, "Select members first!", Toast.LENGTH_SHORT).show();
             return;
         }
-        
+
         for (CrewMember member : selected) {
             Storage.getInstance().moveToMedbay(member.getId());
         }
-        
+
         setupFragment();
         Toast.makeText(this, "Moved to Medbay", Toast.LENGTH_SHORT).show();
+    }
+
+    private void sendToTraining() {
+        if (crewListFragment == null) return;
+        List<CrewMember> selected = crewListFragment.getSelectedCrew();
+        if (selected.isEmpty()) {
+            Toast.makeText(this, "Select members first!", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        for (CrewMember member : selected) {
+            Storage.getInstance().moveToTraining(member.getId());
+        }
+
+        setupFragment();
+        Toast.makeText(this, "Moved to Training area", Toast.LENGTH_SHORT).show();
     }
 
     private void setupNavigation() {
