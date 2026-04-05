@@ -101,7 +101,7 @@ public class QuartersActivity extends AppCompatActivity {
             public boolean onNavigationItemSelected(@NonNull MenuItem item) {
                 int id = item.getItemId();
                 if (id == R.id.nav_home) {
-                    startActivity(new Intent(QuartersActivity.this, SecondActivity.class));
+                    startActivity(new Intent(QuartersActivity.this, MissionControlActivity.class));
                     finish();
                     return true;
                 } else if (id == R.id.nav_quarters) {

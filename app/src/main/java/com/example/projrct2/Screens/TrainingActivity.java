@@ -82,7 +82,7 @@ public class TrainingActivity extends AppCompatActivity {
             public boolean onNavigationItemSelected(@NonNull MenuItem item) {
                 int id = item.getItemId();
                 if (id == R.id.nav_home) {
-                    startActivity(new Intent(TrainingActivity.this, SecondActivity.class));
+                    startActivity(new Intent(TrainingActivity.this, MissionControlActivity.class));
                     finish();
                     return true;
                 } else if (id == R.id.nav_quarters) {

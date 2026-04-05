@@ -39,7 +39,7 @@ public class MainActivity extends AppCompatActivity {
             public void onClick(View v) {
                 missionControl.prepareNewGame();
                 Toast.makeText(MainActivity.this, "New Game", Toast.LENGTH_SHORT).show();
-                Intent intent = new Intent(MainActivity.this, SecondActivity.class);
+                Intent intent = new Intent(MainActivity.this, MissionControlActivity.class);
                 startActivity(intent);
             }
         });

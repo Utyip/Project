@@ -13,7 +13,6 @@ import androidx.appcompat.app.AppCompatActivity;
 import com.example.projrct2.CrewMembers.CrewMember;
 import com.example.projrct2.Fragments.CrewListFragment;
 import com.example.projrct2.Medbay;
-import com.example.projrct2.MissonControl;
 import com.example.projrct2.R;
 import com.example.projrct2.Storage;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
@@ -80,7 +79,7 @@ public class MedbayActivity extends AppCompatActivity {
             public boolean onNavigationItemSelected(@NonNull MenuItem item) {
                 int id = item.getItemId();
                 if (id == R.id.nav_home) {
-                    startActivity(new Intent(MedbayActivity.this, SecondActivity.class));
+                    startActivity(new Intent(MedbayActivity.this, MissionControlActivity.class));
                     finish();
                     return true;
                 } else if (id == R.id.nav_quarters) {
