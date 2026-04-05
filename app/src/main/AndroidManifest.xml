@@ -21,7 +21,7 @@
             </intent-filter>
         </activity>
 
-        <activity android:name=".Screens.SecondActivity" />
+        <activity android:name=".Screens.MissionControlActivity" />
         <activity android:name=".Screens.QuartersActivity" />
         <activity android:name=".Screens.MedbayActivity" />
         <activity android:name=".Screens.TrainingActivity" />

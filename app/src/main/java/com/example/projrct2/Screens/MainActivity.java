@@ -12,12 +12,17 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import com.example.projrct2.CrewMembers.CrewMember;
+import com.example.projrct2.CrewMembers.Engineer;
+import com.example.projrct2.CrewMembers.Medic;
+import com.example.projrct2.CrewMembers.Scientist;
+import com.example.projrct2.CrewMembers.Soldier;
+import com.example.projrct2.CrewMembers.Wizard;
 import com.example.projrct2.MissonControl;
 import com.example.projrct2.R;
+import com.example.projrct2.Storage;
 
 public class MainActivity extends AppCompatActivity {
-
-    private MissonControl missionControl;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -31,15 +36,13 @@ public class MainActivity extends AppCompatActivity {
             return insets;
         });
 
-        missionControl = new MissonControl();
-
         Button btnStartGame = findViewById(R.id.btnStartGame);
         btnStartGame.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                missionControl.prepareNewGame();
-                Toast.makeText(MainActivity.this, "New Game", Toast.LENGTH_SHORT).show();
-                Intent intent = new Intent(MainActivity.this, SecondActivity.class);
+                prepareNewGame();
+                Toast.makeText(MainActivity.this, "New Game Started", Toast.LENGTH_SHORT).show();
+                Intent intent = new Intent(MainActivity.this, MissionControlActivity.class);
                 startActivity(intent);
             }
 
@@ -56,5 +59,22 @@ public class MainActivity extends AppCompatActivity {
         specialBtn.setOnClickListener(v -> missonControl.specialAttack());
         abortBtn.setOnClickListener(v -> missonControl.runAway());
 
+    }
+
+    private void prepareNewGame() {
+        // Clear old state
+        Storage storage = Storage.getInstance();
+        storage.clearAll();
+
+        //Reset stats
+        MissonControl.setTotalColonyMissions(0);
+        CrewMember.idCounter = 0;
+
+        //create new default members
+        storage.recruitMember(Medic.createMedic("Pintér"));
+        storage.recruitMember(Soldier.createSoldier("MC Isti"));
+        storage.recruitMember(Engineer.createEngineer("b"));
+        storage.recruitMember(Scientist.createScientist("a"));
+        storage.recruitMember(Wizard.createWizard("b"));
     }
 }

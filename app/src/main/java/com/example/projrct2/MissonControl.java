@@ -79,8 +79,6 @@ public class MissonControl {
         }
     }
 
-
-
     public ArrayList<CrewMember> getCrewMembers() {
         return crewMembers;
     }
@@ -89,17 +87,7 @@ public class MissonControl {
         return totalColonyMissions;
     }
 
-    public void prepareNewGame() {
-        // Clear old state
-        crewMembers.clear();
-        totalColonyMissions = 0;
-        CrewMember.idCounter = 0;
-
-        // Initialize characters
-        addCrewMember(Medic.createMedic("Pintér"));
-        addCrewMember(Soldier.createSoldier("MC Isti"));
-        addCrewMember(Engineer.createEngineer("b"));
-        addCrewMember(Scientist.createScientist("a"));
-        addCrewMember(Wizard.createWizard("b"));
+    public static void setTotalColonyMissions(int total) {
+        totalColonyMissions = total;
     }
 }

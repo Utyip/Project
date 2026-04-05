@@ -1,6 +1,8 @@
 package com.example.projrct2.CrewMembers;
 
-public abstract class CrewMember {
+import java.io.Serializable;
+
+public abstract class CrewMember implements Serializable {
 
     private int id;
     public static int idCounter;
@@ -39,8 +41,6 @@ public abstract class CrewMember {
         this.victories = victories;
         this.trainingSessionsTaken = trainingSessionsTaken;
     }
-
-    // Used AI just to build the getters and setters to save time:)
 
     public int getId() { return id; }
     public void setId(int id) { this.id = id; }
@@ -96,10 +96,7 @@ public abstract class CrewMember {
     public void incrementTrainingSessionsTaken() {this.trainingSessionsTaken++;}
 
     public void restoreStats() {
-
-        // Restores the energy and hp of the crewmembers to max
         this.hp = maxHP;
         this.energy = maxEnergy;
-
     }
 }
