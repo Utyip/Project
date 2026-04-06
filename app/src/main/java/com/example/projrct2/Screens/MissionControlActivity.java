@@ -75,8 +75,8 @@ public class MissionControlActivity extends AppCompatActivity {
 
     private void setupFragment() {
         ArrayList<CrewMember> allMembers = quarters.getCrewMembers();
-        // Mission control selection limit: 3
-        crewListFragment = CrewListFragment.newInstance(allMembers, CrewAdapter.PAGE_MISSION, 3);
+        // Mission control selection limit: 4
+        crewListFragment = CrewListFragment.newInstance(allMembers, CrewAdapter.PAGE_MISSION, 4);
         getSupportFragmentManager().beginTransaction()
                 .replace(R.id.fragment_container, crewListFragment)
                 .commit();
