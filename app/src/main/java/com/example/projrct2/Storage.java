@@ -4,6 +4,8 @@ import com.example.projrct2.CrewMembers.CrewMember;
 
 import java.util.HashMap;
 import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.List;
 
 public class Storage {
     private static Storage instance;
@@ -13,6 +15,8 @@ public class Storage {
     private TraningArea trainingArea;
     private MissonControl missionControl;
     private Medbay medbay;
+    
+    private int totalDeaths = 0;
 
     private Storage() {
         this.allMembers = new HashMap<>();
@@ -34,6 +38,7 @@ public class Storage {
         allMembers.put(member.getId(), member);
         quarters.addCrewMember(member);
     }
+
     // Moving Logic
     private void removeFromAllAreas(CrewMember member) {
         quarters.removeCrewMember(member);
@@ -41,6 +46,7 @@ public class Storage {
         missionControl.removeCrewMember(member);
         medbay.removeCrewMember(member);
     }
+
     public void moveToQuarters(int id) {
         CrewMember member = allMembers.get(id);
         if (member != null) {
@@ -53,18 +59,23 @@ public class Storage {
         CrewMember member = allMembers.get(id);
         if (member != null) {
             removeFromAllAreas(member);
-            int mis=missionControl.getTotalColonyMissions();
-            member.setPause(mis+2);
+            int currentMissions = MissonControl.getTotalColonyMissions();
+            member.setPause(currentMissions + 2);
             trainingArea.addCrewMember(member);
         }
     }
 
     public void moveToMedbay(int id) {
+        //if the user sends them manually then 1 round
+        moveToMedbay(id, 1);
+    }
+
+    public void moveToMedbay(int id, int duration) {
         CrewMember member = allMembers.get(id);
         if (member != null) {
             removeFromAllAreas(member);
-            int mis=missionControl.getTotalColonyMissions();
-            member.setPause(mis+2);
+            int currentMissions = MissonControl.getTotalColonyMissions();
+            member.setPause(currentMissions + duration);
             medbay.addCrewMember(member);
         }
     }
@@ -78,6 +89,39 @@ public class Storage {
     }
 
 
+    public void onMissionFinished() {
+        int currentMissions = MissonControl.getTotalColonyMissions();
+
+        // Check mission crew
+        List<CrewMember> missionCrew = new ArrayList<>(missionControl.getCrewMembers());
+        for (CrewMember member : missionCrew) {
+            if (member.getHp() <= 0) {
+                // Died in mission: send to medbay for 3 rounds
+                totalDeaths++;
+                moveToMedbay(member.getId(), 3);
+            } else {
+                moveToQuarters(member.getId());
+            }
+        }
+
+        //Check Medbay
+        List<CrewMember> medbayCrew = new ArrayList<>(medbay.getCrewMembers());
+        for (CrewMember member : medbayCrew) {
+            if (MissonControl.getTotalColonyMissions() >= member.getPause()) {
+                medbay.healToLife(member);
+                moveToQuarters(member.getId());
+            }
+        }
+
+        //Check Training Area
+        List<CrewMember> trainingCrew = new ArrayList<>(trainingArea.getCrewMembers());
+        for (CrewMember member : trainingCrew) {
+            if (MissonControl.getTotalColonyMissions() >= member.getPause()) {
+                trainingArea.train(member);
+                moveToQuarters(member.getId());
+            }
+        }
+    }
 
     public void removeMemberPermanently(int id) {
         CrewMember member = allMembers.get(id);
@@ -93,6 +137,7 @@ public class Storage {
         trainingArea.getCrewMembers().clear();
         missionControl.getCrewMembers().clear();
         medbay.getCrewMembers().clear();
+        totalDeaths = 0;
     }
 
     // Getters for the Area Objects
@@ -101,6 +146,8 @@ public class Storage {
     public MissonControl getMissionControl() { return missionControl; }
     public Medbay getMedbay() { return medbay; }
     
+    public int getTotalDeaths() { return totalDeaths; }
+
     public ArrayList<CrewMember> getAllMembersList() {
         return new ArrayList<>(allMembers.values());
     }

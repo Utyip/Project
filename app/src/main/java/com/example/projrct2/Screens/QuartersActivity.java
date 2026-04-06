@@ -10,6 +10,7 @@ import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.example.projrct2.Adapters.CrewAdapter;
 import com.example.projrct2.CrewMembers.CrewMember;
 import com.example.projrct2.Fragments.CrewListFragment;
 import com.example.projrct2.Quarters;
@@ -64,7 +65,7 @@ public class QuartersActivity extends AppCompatActivity {
 
     private void setupFragment() {
         ArrayList<CrewMember> members = quarters.getCrewMembers();
-        crewListFragment = CrewListFragment.newInstance(members, true, -1    );
+        crewListFragment = CrewListFragment.newInstance(members, CrewAdapter.PAGE_QUARTERS, -1);
         getSupportFragmentManager().beginTransaction()
                 .replace(R.id.fragment_container, crewListFragment)
                 .commit();
@@ -136,6 +137,10 @@ public class QuartersActivity extends AppCompatActivity {
                     return true;
                 } else if (id == R.id.nav_training) {
                     startActivity(new Intent(QuartersActivity.this, TrainingActivity.class));
+                    finish();
+                    return true;
+                } else if (id == R.id.nav_stats) {
+                    startActivity(new Intent(QuartersActivity.this, StatsActivity.class));
                     finish();
                     return true;
                 }

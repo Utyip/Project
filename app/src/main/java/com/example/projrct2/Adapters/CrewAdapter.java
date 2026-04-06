@@ -4,6 +4,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.CheckBox;
+import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -11,6 +12,7 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.projrct2.CrewMembers.CrewMember;
+import com.example.projrct2.MissonControl;
 import com.example.projrct2.R;
 
 import java.util.ArrayList;
@@ -20,17 +22,23 @@ import java.util.Set;
 
 public class CrewAdapter extends RecyclerView.Adapter<CrewAdapter.CrewViewHolder> {
 
+    public static final String PAGE_QUARTERS = "quarters";
+    public static final String PAGE_MISSION = "mission";
+    public static final String PAGE_MEDBAY = "medbay";
+    public static final String PAGE_TRAINING = "training";
+    public static final String PAGE_STATS = "stats";
+
     private List<CrewMember> crewList;
     private Set<CrewMember> selectedMembers = new HashSet<>();
-    private boolean selectionEnabled = true;
-    private int maxSelection = -1; // -1 means no limit
+    private String pageType = PAGE_QUARTERS;
+    private int maxSelection = -1;
 
     public CrewAdapter(List<CrewMember> crewList) {
         this.crewList = crewList;
     }
 
-    public void setSelectionEnabled(boolean selectionEnabled) {
-        this.selectionEnabled = selectionEnabled;
+    public void setPageType(String pageType) {
+        this.pageType = pageType;
         notifyDataSetChanged();
     }
 
@@ -50,14 +58,24 @@ public class CrewAdapter extends RecyclerView.Adapter<CrewAdapter.CrewViewHolder
         CrewMember member = crewList.get(position);
         holder.tvName.setText(member.getName());
         holder.tvSpecialization.setText("Class: " + member.getSpecialization());
-        holder.tvStats.setText(String.format("HP: %.0f/%.0f | Energy: %.0f/%.0f", 
+        
+        // Default stats display
+        holder.tvStats.setText(String.format("HP: %.0f/%.0f | Energy: %.0f/%.0f",
                 member.getHp(), member.getMaxHP(), member.getEnergy(), member.getMaxEnergy()));
 
-        if (selectionEnabled) {
+        // Reset visibility
+        holder.cbSelect.setVisibility(View.GONE);
+        holder.llProgressSection.setVisibility(View.GONE);
+        holder.tvDetailedStats.setVisibility(View.GONE);
+        holder.pbTaskProgress.setVisibility(View.VISIBLE);
+
+        int totalMissions = MissonControl.getTotalColonyMissions();
+
+        if (PAGE_QUARTERS.equals(pageType) || PAGE_MISSION.equals(pageType)) {
             holder.cbSelect.setVisibility(View.VISIBLE);
             holder.cbSelect.setOnCheckedChangeListener(null);
             holder.cbSelect.setChecked(selectedMembers.contains(member));
-            
+
             holder.cbSelect.setOnClickListener(v -> {
                 boolean isChecked = holder.cbSelect.isChecked();
                 if (isChecked) {
@@ -71,8 +89,39 @@ public class CrewAdapter extends RecyclerView.Adapter<CrewAdapter.CrewViewHolder
                     selectedMembers.remove(member);
                 }
             });
-        } else {
-            holder.cbSelect.setVisibility(View.GONE);
+        } else if (PAGE_MEDBAY.equals(pageType)) {
+            holder.llProgressSection.setVisibility(View.VISIBLE);
+            int remaining = member.getPause() - totalMissions;
+            holder.tvStatusMessage.setText("Healing: " + Math.max(0, remaining) + " rounds left");
+            
+            int duration = (member.getHp() <= 0) ? 3 : 1;
+            int progress = (remaining <= 0) ? 100 : (int) ((( (double)duration - remaining) / (double)duration) * 100);
+            holder.pbTaskProgress.setProgress(Math.max(0, Math.min(100, progress)));
+            
+            if (member.getHp() <= 0) {
+                holder.tvStats.setText(String.format("Max HP: %.0f -> %.0f (Penalty)", member.getMaxHP(), member.getMaxHP() - 8));
+            } else {
+                holder.tvStats.setText(String.format("Restoring HP to: %.0f", member.getMaxHP()));
+            }
+        } else if (PAGE_TRAINING.equals(pageType)) {
+            holder.llProgressSection.setVisibility(View.VISIBLE);
+            holder.tvDetailedStats.setVisibility(View.VISIBLE);
+            int remaining = member.getPause() - totalMissions;
+            holder.tvStatusMessage.setText("Training: " + Math.max(0, remaining) + " rounds left");
+            
+            int duration = 2;
+            int progress = (remaining <= 0) ? 100 : (int) ((( (double)duration - remaining) / (double)duration) * 100);
+            holder.pbTaskProgress.setProgress(Math.max(0, Math.min(100, progress)));
+            
+            holder.tvDetailedStats.setText("Exp: " + member.getExperienceLevel() + " -> " + (member.getExperienceLevel() + 10));
+        } else if (PAGE_STATS.equals(pageType)) {
+            holder.llProgressSection.setVisibility(View.VISIBLE);
+            holder.tvDetailedStats.setVisibility(View.VISIBLE);
+            holder.pbTaskProgress.setVisibility(View.GONE);
+            
+            holder.tvStatusMessage.setText("Missions: " + member.getMissionCompleted() + " | Wins: " + member.getVictories());
+            holder.tvDetailedStats.setText("Exp: " + member.getExperienceLevel() + " | Skills: " + member.getSkillLevel());
+            holder.tvStats.setText(String.format("Max HP: %.0f | Max Energy: %.0f", member.getMaxHP(), member.getMaxEnergy()));
         }
     }
 
@@ -86,8 +135,10 @@ public class CrewAdapter extends RecyclerView.Adapter<CrewAdapter.CrewViewHolder
     }
 
     public static class CrewViewHolder extends RecyclerView.ViewHolder {
-        TextView tvName, tvStats, tvSpecialization;
+        TextView tvName, tvStats, tvSpecialization, tvStatusMessage, tvDetailedStats;
         CheckBox cbSelect;
+        ProgressBar pbTaskProgress;
+        View llProgressSection;
 
         public CrewViewHolder(@NonNull View itemView) {
             super(itemView);
@@ -95,6 +146,10 @@ public class CrewAdapter extends RecyclerView.Adapter<CrewAdapter.CrewViewHolder
             tvStats = itemView.findViewById(R.id.tvStats);
             tvSpecialization = itemView.findViewById(R.id.tvSpecialization);
             cbSelect = itemView.findViewById(R.id.cbSelect);
+            tvStatusMessage = itemView.findViewById(R.id.tvStatusMessage);
+            tvDetailedStats = itemView.findViewById(R.id.tvDetailedStats);
+            pbTaskProgress = itemView.findViewById(R.id.pbTaskProgress);
+            llProgressSection = itemView.findViewById(R.id.llProgressSection);
         }
     }
 }

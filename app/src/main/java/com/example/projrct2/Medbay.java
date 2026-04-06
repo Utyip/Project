@@ -20,31 +20,25 @@ public class Medbay {
     }
 
     public void healToLife(CrewMember crewMember) {
-
-        // Apply's penalty to the crewmember and heals them
-
-        applyPenalty(crewMember);
+        // Only apply penalty if the member was actually "dead" (HP <= 0)
+        if (crewMember.getHp() <= 0) {
+            applyPenalty(crewMember);
+        }
 
         // Restores the energy and hp of the crewmembers to max
-        double newMaxHp = crewMember.getMaxHP();
-        double newMaxEnergy = crewMember.getMaxEnergy();
-
-        crewMember.setMaxHP(newMaxHp);
-        crewMember.setEnergy(newMaxEnergy);
-
+        crewMember.restoreStats();
     }
 
     private void applyPenalty(CrewMember crewMember) {
         // Reduces the Experience, MaxHp, MaxEnergy of the crewmember
 
-        int newExp = crewMember.getExperienceLevel() - 10;
-        double newMaxHp = crewMember.getMaxHP() - 8;
-        double newMaxEnergy = crewMember.getEnergy() - 8;
+        int newExp = Math.max(0, crewMember.getExperienceLevel() - 10);
+        double newMaxHp = Math.max(10, crewMember.getMaxHP() - 8);
+        double newMaxEnergy = Math.max(10, crewMember.getMaxEnergy() - 8);
 
         crewMember.setExperienceLevel(newExp);
         crewMember.setMaxHP(newMaxHp);
-        crewMember.setEnergy(newMaxEnergy);
-
+        crewMember.setMaxEnergy(newMaxEnergy);
     }
 
     public ArrayList<CrewMember> getCrewMembers() {

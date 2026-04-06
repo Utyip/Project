@@ -101,6 +101,9 @@ public abstract class CrewMember implements Serializable {
     public void setPause(int pause) {
         this.pause = pause;
     }
+    public int getPause() {
+        return pause;
+    }
 
     public void restoreStats() {
         this.hp = maxHP;

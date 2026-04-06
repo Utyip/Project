@@ -25,18 +25,18 @@ public class CrewListFragment extends Fragment {
     private TextView tvEmptyMessage;
     private CrewAdapter adapter;
     private List<CrewMember> crewList = new ArrayList<>();
-    private boolean selectionEnabled = true;
+    private String pageType = CrewAdapter.PAGE_QUARTERS;
     private int maxSelection = -1;
 
     public static CrewListFragment newInstance(ArrayList<CrewMember> members) {
-        return newInstance(members, true, -1);
+        return newInstance(members, CrewAdapter.PAGE_QUARTERS, -1);
     }
 
-    public static CrewListFragment newInstance(ArrayList<CrewMember> members, boolean selectionEnabled, int maxSelection) {
+    public static CrewListFragment newInstance(ArrayList<CrewMember> members, String pageType, int maxSelection) {
         CrewListFragment fragment = new CrewListFragment();
         Bundle args = new Bundle();
         args.putSerializable("members", members);
-        args.putBoolean("selectionEnabled", selectionEnabled);
+        args.putString("pageType", pageType);
         args.putInt("maxSelection", maxSelection);
         fragment.setArguments(args);
         return fragment;
@@ -51,7 +51,7 @@ public class CrewListFragment extends Fragment {
 
         if (getArguments() != null) {
             crewList = (List<CrewMember>) getArguments().getSerializable("members");
-            selectionEnabled = getArguments().getBoolean("selectionEnabled", true);
+            pageType = getArguments().getString("pageType", CrewAdapter.PAGE_QUARTERS);
             maxSelection = getArguments().getInt("maxSelection", -1);
         }
 
@@ -72,7 +72,7 @@ public class CrewListFragment extends Fragment {
 
     private void setupRecyclerView() {
         adapter = new CrewAdapter(crewList);
-        adapter.setSelectionEnabled(selectionEnabled);
+        adapter.setPageType(pageType);
         adapter.setMaxSelection(maxSelection);
         rvCrewMembers.setLayoutManager(new LinearLayoutManager(getContext()));
         rvCrewMembers.setAdapter(adapter);
