@@ -4,6 +4,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.CheckBox;
+import android.widget.ImageView;
 import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -59,6 +60,18 @@ public class CrewAdapter extends RecyclerView.Adapter<CrewAdapter.CrewViewHolder
         holder.tvName.setText(member.getName());
         holder.tvSpecialization.setText("Class: " + member.getSpecialization());
         
+        // Set Image based on specialization
+
+        int imageResId = R.drawable.ic_launcher_background;
+        String spec = member.getSpecialization().toLowerCase();
+        if (spec.contains("soldier")) imageResId = R.drawable.soldier;
+        else if (spec.contains("engineer")) imageResId = R.drawable.engineer;
+        else if (spec.contains("scientist")) imageResId = R.drawable.scientist;
+        else if (spec.contains("wizard")) imageResId = R.drawable.wizard;
+        else if (spec.contains("medic")) imageResId = R.drawable.medic;
+        
+        holder.ivCrewImage.setImageResource(imageResId);
+
         // Default stats display
         holder.tvStats.setText(String.format("HP: %.0f/%.0f | Energy: %.0f/%.0f",
                 member.getHp(), member.getMaxHP(), member.getEnergy(), member.getMaxEnergy()));
@@ -139,6 +152,7 @@ public class CrewAdapter extends RecyclerView.Adapter<CrewAdapter.CrewViewHolder
         CheckBox cbSelect;
         ProgressBar pbTaskProgress;
         View llProgressSection;
+        ImageView ivCrewImage;
 
         public CrewViewHolder(@NonNull View itemView) {
             super(itemView);
@@ -150,6 +164,7 @@ public class CrewAdapter extends RecyclerView.Adapter<CrewAdapter.CrewViewHolder
             tvDetailedStats = itemView.findViewById(R.id.tvDetailedStats);
             pbTaskProgress = itemView.findViewById(R.id.pbTaskProgress);
             llProgressSection = itemView.findViewById(R.id.llProgressSection);
+            ivCrewImage = itemView.findViewById(R.id.ivCrewImage);
         }
     }
 }
