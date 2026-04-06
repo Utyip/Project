@@ -34,39 +34,57 @@
         android:layout_height="0dp"
         android:layout_marginTop="16dp"
         android:layout_marginBottom="16dp"
-        app:layout_constraintBottom_toTopOf="@+id/layoutButtons"
+        app:layout_constraintBottom_toTopOf="@+id/layoutActionButtons"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/descQuarters" />
 
     <LinearLayout
-        android:id="@+id/layoutButtons"
+        android:id="@+id/layoutActionButtons"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:padding="8dp"
+        android:orientation="vertical"
         android:gravity="center"
+        android:padding="8dp"
         app:layout_constraintBottom_toTopOf="@+id/bottom_navigation"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent">
 
+        <!-- New Button added above the existing 3 -->
         <Button
-            android:id="@+id/btnRest"
+            android:id="@+id/btnRecruitMember"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginEnd="8dp"
-            android:text="Rest" />
+            android:layout_marginBottom="8dp"
+            android:text="Recruit New Member" />
 
-        <Button
-            android:id="@+id/btnSendToMedbay"
-            android:layout_width="wrap_content"
+        <LinearLayout
+            android:id="@+id/layoutButtonsRow"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Send to Medbay" />
-        <Button
-            android:id="@+id/btnSendToTraining"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Send to Training area" />
+            android:orientation="horizontal"
+            android:gravity="center">
+
+            <Button
+                android:id="@+id/btnRest"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="4dp"
+                android:text="Rest" />
+
+            <Button
+                android:id="@+id/btnSendToMedbay"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="4dp"
+                android:text="Medbay" />
+
+            <Button
+                android:id="@+id/btnSendToTraining"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Training" />
+        </LinearLayout>
     </LinearLayout>
 
     <com.google.android.material.bottomnavigation.BottomNavigationView
