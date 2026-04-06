@@ -65,6 +65,10 @@ public class MedbayActivity extends AppCompatActivity {
                     startActivity(new Intent(MedbayActivity.this, TrainingActivity.class));
                     finish();
                     return true;
+                } else if (id == R.id.nav_stats) {
+                    startActivity(new Intent(MedbayActivity.this, StatsActivity.class));
+                    finish();
+                    return true;
                 }
                 return false;
             }

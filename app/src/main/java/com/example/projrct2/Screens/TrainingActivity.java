@@ -3,7 +3,6 @@ package com.example.projrct2.Screens;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.MenuItem;
-import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
@@ -65,6 +64,10 @@ public class TrainingActivity extends AppCompatActivity {
                     finish();
                     return true;
                 } else if (id == R.id.nav_training) {
+                    return true;
+                } else if (id == R.id.nav_stats) {
+                    startActivity(new Intent(TrainingActivity.this, StatsActivity.class));
+                    finish();
                     return true;
                 }
                 return false;

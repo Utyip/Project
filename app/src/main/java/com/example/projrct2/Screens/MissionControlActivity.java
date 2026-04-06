@@ -3,7 +3,6 @@ package com.example.projrct2.Screens;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.MenuItem;
-import android.view.View;
 import android.widget.Button;
 import android.widget.Toast;
 
@@ -97,6 +96,10 @@ public class MissionControlActivity extends AppCompatActivity {
                     return true;
                 } else if (id == R.id.nav_training) {
                     startActivity(new Intent(MissionControlActivity.this, TrainingActivity.class));
+                    finish();
+                    return true;
+                } else if (id == R.id.nav_stats) {
+                    startActivity(new Intent(MissionControlActivity.this, StatsActivity.class));
                     finish();
                     return true;
                 }

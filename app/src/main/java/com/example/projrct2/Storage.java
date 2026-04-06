@@ -15,6 +15,8 @@ public class Storage {
     private TraningArea trainingArea;
     private MissonControl missionControl;
     private Medbay medbay;
+    
+    private int totalDeaths = 0;
 
     private Storage() {
         this.allMembers = new HashMap<>();
@@ -64,11 +66,16 @@ public class Storage {
     }
 
     public void moveToMedbay(int id) {
+        //if the user sends them manually then 1 round
+        moveToMedbay(id, 1);
+    }
+
+    public void moveToMedbay(int id, int duration) {
         CrewMember member = allMembers.get(id);
         if (member != null) {
             removeFromAllAreas(member);
             int currentMissions = MissonControl.getTotalColonyMissions();
-            member.setPause(currentMissions + 2);
+            member.setPause(currentMissions + duration);
             medbay.addCrewMember(member);
         }
     }
@@ -85,11 +92,13 @@ public class Storage {
     public void onMissionFinished() {
         int currentMissions = MissonControl.getTotalColonyMissions();
 
-        //check died memebers
+        // Check mission crew
         List<CrewMember> missionCrew = new ArrayList<>(missionControl.getCrewMembers());
         for (CrewMember member : missionCrew) {
             if (member.getHp() <= 0) {
-                moveToMedbay(member.getId());
+                // Died in mission: send to medbay for 3 rounds
+                totalDeaths++;
+                moveToMedbay(member.getId(), 3);
             } else {
                 moveToQuarters(member.getId());
             }
@@ -128,6 +137,7 @@ public class Storage {
         trainingArea.getCrewMembers().clear();
         missionControl.getCrewMembers().clear();
         medbay.getCrewMembers().clear();
+        totalDeaths = 0;
     }
 
     // Getters for the Area Objects
@@ -136,6 +146,8 @@ public class Storage {
     public MissonControl getMissionControl() { return missionControl; }
     public Medbay getMedbay() { return medbay; }
     
+    public int getTotalDeaths() { return totalDeaths; }
+
     public ArrayList<CrewMember> getAllMembersList() {
         return new ArrayList<>(allMembers.values());
     }

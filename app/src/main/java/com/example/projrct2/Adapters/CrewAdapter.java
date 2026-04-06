@@ -26,6 +26,7 @@ public class CrewAdapter extends RecyclerView.Adapter<CrewAdapter.CrewViewHolder
     public static final String PAGE_MISSION = "mission";
     public static final String PAGE_MEDBAY = "medbay";
     public static final String PAGE_TRAINING = "training";
+    public static final String PAGE_STATS = "stats";
 
     private List<CrewMember> crewList;
     private Set<CrewMember> selectedMembers = new HashSet<>();
@@ -57,6 +58,8 @@ public class CrewAdapter extends RecyclerView.Adapter<CrewAdapter.CrewViewHolder
         CrewMember member = crewList.get(position);
         holder.tvName.setText(member.getName());
         holder.tvSpecialization.setText("Class: " + member.getSpecialization());
+        
+        // Default stats display
         holder.tvStats.setText(String.format("HP: %.0f/%.0f | Energy: %.0f/%.0f",
                 member.getHp(), member.getMaxHP(), member.getEnergy(), member.getMaxEnergy()));
 
@@ -64,6 +67,7 @@ public class CrewAdapter extends RecyclerView.Adapter<CrewAdapter.CrewViewHolder
         holder.cbSelect.setVisibility(View.GONE);
         holder.llProgressSection.setVisibility(View.GONE);
         holder.tvDetailedStats.setVisibility(View.GONE);
+        holder.pbTaskProgress.setVisibility(View.VISIBLE);
 
         int totalMissions = MissonControl.getTotalColonyMissions();
 
@@ -88,25 +92,36 @@ public class CrewAdapter extends RecyclerView.Adapter<CrewAdapter.CrewViewHolder
         } else if (PAGE_MEDBAY.equals(pageType)) {
             holder.llProgressSection.setVisibility(View.VISIBLE);
             int remaining = member.getPause() - totalMissions;
-            holder.tvStatusMessage.setText("Healed in " + Math.max(0, remaining) + " rounds");
+            holder.tvStatusMessage.setText("Healing: " + Math.max(0, remaining) + " rounds left");
             
-            // Progress logic: Let's assume a fixed duration of 2 for now as seen in Storage.java
-            // If we want a dynamic one, we'd need to store the start mission count.
-            // For now, let's show progress based on remaining/2 (assuming 2 is duration)
-            int progress = (remaining <= 0) ? 100 : (int) (( (2.0 - remaining) / 2.0) * 100);
+            int duration = (member.getHp() <= 0) ? 3 : 1;
+            int progress = (remaining <= 0) ? 100 : (int) ((( (double)duration - remaining) / (double)duration) * 100);
             holder.pbTaskProgress.setProgress(Math.max(0, Math.min(100, progress)));
             
-            holder.tvStats.setText("New Max HP: " + (member.getMaxHP() - 8)); // Showing what it will be after penalty
+            if (member.getHp() <= 0) {
+                holder.tvStats.setText(String.format("Max HP: %.0f -> %.0f (Penalty)", member.getMaxHP(), member.getMaxHP() - 8));
+            } else {
+                holder.tvStats.setText(String.format("Restoring HP to: %.0f", member.getMaxHP()));
+            }
         } else if (PAGE_TRAINING.equals(pageType)) {
             holder.llProgressSection.setVisibility(View.VISIBLE);
             holder.tvDetailedStats.setVisibility(View.VISIBLE);
             int remaining = member.getPause() - totalMissions;
-            holder.tvStatusMessage.setText("Trained in " + Math.max(0, remaining) + " rounds");
+            holder.tvStatusMessage.setText("Training: " + Math.max(0, remaining) + " rounds left");
             
-            int progress = (remaining <= 0) ? 100 : (int) (( (2.0 - remaining) / 2.0) * 100);
+            int duration = 2;
+            int progress = (remaining <= 0) ? 100 : (int) ((( (double)duration - remaining) / (double)duration) * 100);
             holder.pbTaskProgress.setProgress(Math.max(0, Math.min(100, progress)));
             
             holder.tvDetailedStats.setText("Exp: " + member.getExperienceLevel() + " -> " + (member.getExperienceLevel() + 10));
+        } else if (PAGE_STATS.equals(pageType)) {
+            holder.llProgressSection.setVisibility(View.VISIBLE);
+            holder.tvDetailedStats.setVisibility(View.VISIBLE);
+            holder.pbTaskProgress.setVisibility(View.GONE);
+            
+            holder.tvStatusMessage.setText("Missions: " + member.getMissionCompleted() + " | Wins: " + member.getVictories());
+            holder.tvDetailedStats.setText("Exp: " + member.getExperienceLevel() + " | Skills: " + member.getSkillLevel());
+            holder.tvStats.setText(String.format("Max HP: %.0f | Max Energy: %.0f", member.getMaxHP(), member.getMaxEnergy()));
         }
     }
 

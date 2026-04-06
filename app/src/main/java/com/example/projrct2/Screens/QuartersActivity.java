@@ -139,6 +139,10 @@ public class QuartersActivity extends AppCompatActivity {
                     startActivity(new Intent(QuartersActivity.this, TrainingActivity.class));
                     finish();
                     return true;
+                } else if (id == R.id.nav_stats) {
+                    startActivity(new Intent(QuartersActivity.this, StatsActivity.class));
+                    finish();
+                    return true;
                 }
                 return false;
             }

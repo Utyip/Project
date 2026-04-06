@@ -25,6 +25,7 @@
         <activity android:name=".Screens.QuartersActivity" />
         <activity android:name=".Screens.MedbayActivity" />
         <activity android:name=".Screens.TrainingActivity" />
+        <activity android:name=".Screens.StatsActivity" />
 
     </application>
 
