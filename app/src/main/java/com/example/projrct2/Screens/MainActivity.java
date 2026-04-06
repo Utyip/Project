@@ -49,16 +49,6 @@ public class MainActivity extends AppCompatActivity {
 
         });
 
-        MissonControl missonControl = new MissonControl();
-
-        Button attackBtn = findViewById(R.id.button3);
-        Button specialBtn = findViewById(R.id.button2);
-        Button abortBtn = findViewById(R.id.button);
-
-        attackBtn.setOnClickListener(v -> missonControl.normalAttack());
-        specialBtn.setOnClickListener(v -> missonControl.specialAttack());
-        abortBtn.setOnClickListener(v -> missonControl.runAway());
-
     }
 
     private void prepareNewGame() {
