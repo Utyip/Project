@@ -8,6 +8,11 @@ public class Medic extends CrewMember {
         super(id, name, specialization, status, skillLevel, experienceLevel, maxEnergy, energy, maxHP, hp, resilience, power, missionCompleted, victories, trainingSessionsTaken, maxPower);
     }
 
+    public void reviveMember( CrewMember target) {
+        target.setStatus("Alive");
+        target.setHp(target.getMaxHP());
+    }
+
     public void heal(CrewMember target) {
         // Medic can restore hp to themselves or a teammate
         double newHp = target.getHp() + 10;
