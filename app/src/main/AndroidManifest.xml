@@ -26,6 +26,7 @@
         <activity android:name=".Screens.MedbayActivity" />
         <activity android:name=".Screens.TrainingActivity" />
         <activity android:name=".Screens.StatsActivity" />
+        <activity android:name=".Screens.FightActivity" />
 
     </application>
 
