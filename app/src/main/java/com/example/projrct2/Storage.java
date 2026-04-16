@@ -106,6 +106,12 @@ public class Storage {
             }
         }
 
+        // Check all members and restore 20 energy
+        for (CrewMember member : allMembers.values()) {
+            double newEnergy = Math.min(member.getMaxEnergy(), member.getEnergy() + 1);
+            member.setEnergy(newEnergy);
+        }
+
         //Check Medbay
         List<CrewMember> medbayCrew = new ArrayList<>(medbay.getCrewMembers());
         for (CrewMember member : medbayCrew) {

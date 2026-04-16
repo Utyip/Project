@@ -86,7 +86,7 @@ public class FightActivity extends AppCompatActivity {
     }
 
     public void abortMission() {
-        missionControl.runAway();
+        missionControl.finishMission();
         finish();
     }
     public void specialAttack(View view) {
@@ -129,7 +129,7 @@ public class FightActivity extends AppCompatActivity {
 
         if (threat.getHp() <= 0) {
             android.widget.Toast.makeText(this, "VICTORY!", android.widget.Toast.LENGTH_LONG).show();
-            missionControl.completeMission();
+            missionControl.finishMission();
             actor.setVictories(actor.getVictories() + 1);
             finish();
             return;

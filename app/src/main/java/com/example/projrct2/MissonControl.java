@@ -1,7 +1,5 @@
 package com.example.projrct2;
 
-import android.view.View;
-
 import com.example.projrct2.CrewMembers.CrewMember;
 import com.example.projrct2.CrewMembers.Engineer;
 import com.example.projrct2.CrewMembers.Medic;
@@ -19,7 +17,7 @@ import java.util.Random;
 public class MissonControl {
     private ArrayList<CrewMember> crewMembers;
     private static int totalColonyMissions = 0;
-        private Threat currentThreat;
+    private Threat currentThreat;
 
     public MissonControl() {
         this.crewMembers = new ArrayList<>();
@@ -36,7 +34,7 @@ public class MissonControl {
 
     public Threat createNewThreat() {
         Random random = new Random();
-        int n = random.nextInt(3); // always 0, 1, or 2
+        int n = random.nextInt(3);
 
         if (n == 0) {
             currentThreat = new DustVader("Dust Vader", 30,30,30,30,30,30,30);
@@ -64,10 +62,6 @@ public class MissonControl {
         crewMember.setEnergy(crewMember.getEnergy() - 5);
     }
 
-    public void runAway() {
-        crewMembers = null;
-    }
-
     public void specialAttack(CrewMember specialAttacker, CrewMember usedMember, Threat threat) {
         if (specialAttacker instanceof Engineer) {
             ((Engineer) specialAttacker).giveEnergy(usedMember);
@@ -82,22 +76,21 @@ public class MissonControl {
         }
     }
 
-    public void launchMission(CrewMember mem1, CrewMember mem2, CrewMember mem3) {
-        totalColonyMissions++;
-
-        Threat thisThreat = currentThreat;
-        int choice = 1;
-
-        while (!(thisThreat.getHp() == 0 || choice == 0)) {
-            System.out.println("Hello");
-            // Simple logic for simulation:
-            thisThreat.hp = 0; // End mission for now
+    public void finishMission() {
+        ArrayList<CrewMember> crewCopy = new ArrayList<>(crewMembers);
+        for (CrewMember member : crewCopy) {
+            if (member.getHp() <= 0) {
+                // fallen members go to medbay for 3 rounds
+                Storage.getInstance().moveToMedbay(member.getId(), 3);
+            } else {
+                // healthy members go back to quarters
+                Storage.getInstance().moveToQuarters(member.getId());
+            }
         }
-        
-        createNewThreat(); // Prepare next threat
+        crewMembers.clear();
+        totalColonyMissions++;
+        createNewThreat();
     }
-
-    public 
 
     public ArrayList<CrewMember> getCrewMembers() {
         return crewMembers;

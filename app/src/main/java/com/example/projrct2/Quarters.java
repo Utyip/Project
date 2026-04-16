@@ -12,8 +12,6 @@ public class Quarters {
     }
 
     public void addCrewMember(CrewMember crewMember) {
-        // When entering quarters, they automatically restore energy
-        crewMember.restoreStats();
         crewMembers.add(crewMember);
     }
 
@@ -24,7 +22,5 @@ public class Quarters {
     public ArrayList<CrewMember> getCrewMembers() {
         return crewMembers;
     }
-
-    //public ArrayList<CrewMember> createNewGame() {  }
 
 }
