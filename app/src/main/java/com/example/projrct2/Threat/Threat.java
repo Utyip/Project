@@ -2,6 +2,10 @@ package com.example.projrct2.Threat;
 
 import com.example.projrct2.CrewMembers.CrewMember;
 
+
+/*
+* This the Parent class for all threats
+**/
 public class Threat {
     String name;
     float skill;
@@ -18,6 +22,17 @@ public class Threat {
     }
     MissionType missionType;
 
+    /**
+     * Threat Constructor
+     * @param name Name of the threat
+     * @param skill Skill level of the threat
+     * @param resilience Resilience of the threat
+     * @param energy Current energy of the threat
+     * @param maxEnergy Total maximum energy of the threat
+     * @param hp Current HP of the threat
+     * @param maxHp Total maximum HP of the threat
+     * @param power Power of the threat
+     */
     public Threat(String name, float skill, int resilience, float energy, float maxEnergy, float hp, float maxHp, float power) {
         this.name = name;
         this.skill = skill;
