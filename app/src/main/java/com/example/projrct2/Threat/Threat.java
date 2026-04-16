@@ -45,9 +45,12 @@ public class Threat {
     }
 
     public void attack(CrewMember crewMember) {
-        // Logic for threat attacking a crew member
-    }
+        double damage = this.power - (crewMember.getResilience() / 2.0);
+        if (damage < 1) damage = 1;
 
+        double newHp = crewMember.getHp() - damage;
+        crewMember.setHp(Math.max(0, newHp));
+    }
     public void takeDamage(float damage){
         this.hp -= damage;
         if (this.hp < 0) this.hp = 0;

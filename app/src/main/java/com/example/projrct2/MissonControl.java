@@ -1,5 +1,7 @@
 package com.example.projrct2;
 
+import android.view.View;
+
 import com.example.projrct2.CrewMembers.CrewMember;
 import com.example.projrct2.CrewMembers.Engineer;
 import com.example.projrct2.CrewMembers.Medic;
@@ -17,9 +19,11 @@ import java.util.Random;
 public class MissonControl {
     private ArrayList<CrewMember> crewMembers;
     private static int totalColonyMissions = 0;
+        private Threat currentThreat;
 
     public MissonControl() {
         this.crewMembers = new ArrayList<>();
+        this.currentThreat = createNewThreat();
     }
 
     public void addCrewMember(CrewMember crewMember) {
@@ -35,18 +39,29 @@ public class MissonControl {
         int n = random.nextInt(3); // always 0, 1, or 2
 
         if (n == 0) {
-            return new DustVader("Dust Vader", 30,30,30,30,30,30,30);
+            currentThreat = new DustVader("Dust Vader", 30,30,30,30,30,30,30);
         } else if (n == 1) {
-            return new ElectroMan("Electro Man",30,30,30,30,30,30,30);
+            currentThreat = new ElectroMan("Electro Man",30,30,30,30,30,30,30);
         } else {
-            return new SeragornTheSmasher("Seragorn The Smasher",30,30,30,30,30,30,30);
+            currentThreat = new SeragornTheSmasher("Seragorn The Smasher",30,30,30,30,30,30,30);
         }
+        return currentThreat;
+    }
+
+    public Threat getCurrentThreat() {
+        if (currentThreat == null) {
+            createNewThreat();
+        }
+        return currentThreat;
     }
 
     public void normalAttack(CrewMember crewMember, Threat threat) {
-        threat.hp = threat.getHp() - 5*((crewMember.getPower() / 100));
-        double newCrewMemberEnergy = crewMember.getEnergy() - 5;
-        crewMember.setEnergy(newCrewMemberEnergy);
+        if (crewMember.getEnergy() < 5) return;
+
+        double damage = (crewMember.getPower() * crewMember.getSkillLevel()) / 10.0;
+        threat.hp = Math.max(0, threat.getHp() - damage);
+
+        crewMember.setEnergy(crewMember.getEnergy() - 5);
     }
 
     public void runAway() {
@@ -68,16 +83,21 @@ public class MissonControl {
     }
 
     public void launchMission(CrewMember mem1, CrewMember mem2, CrewMember mem3) {
-        // Here you would implement the mission algorithm from section 1.1
         totalColonyMissions++;
 
-        Threat thisThreat = createNewThreat();
+        Threat thisThreat = currentThreat;
         int choice = 1;
 
         while (!(thisThreat.getHp() == 0 || choice == 0)) {
             System.out.println("Hello");
+            // Simple logic for simulation:
+            thisThreat.hp = 0; // End mission for now
         }
+        
+        createNewThreat(); // Prepare next threat
     }
+
+    public 
 
     public ArrayList<CrewMember> getCrewMembers() {
         return crewMembers;

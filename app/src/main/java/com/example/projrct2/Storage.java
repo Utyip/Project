@@ -80,6 +80,8 @@ public class Storage {
         }
     }
 
+    //we are using the quarters list for selection of the mission crew
+    // nad we're using the missionControl to store the members for the mission
     public void moveToMission(int id) {
         CrewMember member = allMembers.get(id);
         if (member != null) {
@@ -121,6 +123,7 @@ public class Storage {
                 moveToQuarters(member.getId());
             }
         }
+        missionControl.createNewThreat();
     }
 
     public void removeMemberPermanently(int id) {

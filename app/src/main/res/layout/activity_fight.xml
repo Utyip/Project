@@ -5,7 +5,6 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
-
     <androidx.constraintlayout.widget.Guideline
         android:id="@+id/guideline_horizontal"
         android:layout_width="wrap_content"
@@ -14,22 +13,22 @@
         app:layout_constraintGuide_percent="0.45" />
 
     <ImageView
-        android:id="@+id/threat_image"
+        android:id="@+id/threatImage"
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:layout_margin="16dp"
         android:scaleType="centerInside"
+        android:src="@drawable/ic_launcher_foreground"
         app:layout_constraintBottom_toTopOf="@+id/threat_name_text"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        android:src="@drawable/ic_launcher_foreground" />
+        app:layout_constraintTop_toTopOf="parent" />
 
     <TextView
         android:id="@+id/threat_name_text"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="24dp"
+        android:layout_marginBottom="16dp"
         android:text="Threat Name"
         android:textSize="22sp"
         android:textStyle="bold"
@@ -44,7 +43,7 @@
         android:layout_height="wrap_content"
         android:layout_marginStart="32dp"
         android:layout_marginEnd="32dp"
-        android:layout_marginBottom="16dp"
+        android:layout_marginBottom="8dp"
         android:progress="100"
         android:progressTint="#FF0000"
         app:layout_constraintBottom_toTopOf="@+id/threat_energy_bar"
@@ -69,51 +68,43 @@
         android:id="@+id/fragment_container"
         android:layout_width="0dp"
         android:layout_height="0dp"
-        android:layout_marginTop="16dp"
-        android:layout_marginBottom="16dp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toStartOf="@+id/normal_attack_button"
+        android:layout_margin="16dp"
+        app:layout_constraintBottom_toTopOf="@+id/normal_attack_button"
+        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/guideline_horizontal"
-         />
-
+        app:layout_constraintTop_toBottomOf="@id/guideline_horizontal" />
 
     <Button
         android:id="@+id/normal_attack_button"
         android:layout_width="160dp"
         android:layout_height="48dp"
-        android:layout_marginTop="564dp"
+        android:layout_marginBottom="8dp"
         android:onClick="normalAttack"
         android:text="Attack"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.936"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintBottom_toTopOf="@+id/abort_mission_button"
+        app:layout_constraintEnd_toStartOf="@+id/special_attack_button"
+        app:layout_constraintHorizontal_chainStyle="packed"
+        app:layout_constraintStart_toStartOf="parent" />
 
     <Button
         android:id="@+id/special_attack_button"
         android:layout_width="160dp"
         android:layout_height="48dp"
-        android:layout_marginTop="0dp"
+        android:layout_marginStart="8dp"
         android:text="Special Attack"
+        app:layout_constraintBottom_toBottomOf="@+id/normal_attack_button"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.936"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/normal_attack_button" />
+        app:layout_constraintStart_toEndOf="@+id/normal_attack_button"
+        app:layout_constraintTop_toTopOf="@+id/normal_attack_button" />
 
     <Button
         android:id="@+id/abort_mission_button"
         android:layout_width="160dp"
         android:layout_height="48dp"
-        android:layout_marginTop="0dp"
+        android:layout_marginBottom="16dp"
         android:text="Abort Mission"
+        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.936"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/special_attack_button" />
-
-
-
-
+        app:layout_constraintStart_toStartOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

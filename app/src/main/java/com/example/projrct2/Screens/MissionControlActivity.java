@@ -5,6 +5,8 @@ import android.os.Bundle;
 import android.view.MenuItem;
 import android.view.View;
 import android.widget.Button;
+import android.widget.ImageView;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
@@ -17,6 +19,10 @@ import com.example.projrct2.MissonControl;
 import com.example.projrct2.Quarters;
 import com.example.projrct2.R;
 import com.example.projrct2.Storage;
+import com.example.projrct2.Threat.DustVader;
+import com.example.projrct2.Threat.ElectroMan;
+import com.example.projrct2.Threat.SeragornTheSmasher;
+import com.example.projrct2.Threat.Threat;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.android.material.navigation.NavigationBarView;
 
@@ -29,6 +35,8 @@ public class MissionControlActivity extends AppCompatActivity {
     private Quarters quarters;
     private Storage storage;
     private CrewListFragment crewListFragment;
+    private ImageView threatImage;
+    private TextView threatStats;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -37,7 +45,11 @@ public class MissionControlActivity extends AppCompatActivity {
 
         missionControl = Storage.getInstance().getMissionControl();
         quarters = Storage.getInstance().getQuarters();
-        
+
+        threatImage = findViewById(R.id.threatImage);
+        threatStats = findViewById(R.id.threatStats);
+
+        updateThreatUI();
         setupFragment();
         
         Button btnLaunch = findViewById(R.id.send_to_mission_button);
@@ -57,20 +69,41 @@ public class MissionControlActivity extends AppCompatActivity {
 
     }
 
+    private void updateThreatUI() {
+        Threat threat = missionControl.getCurrentThreat();
+        if (threat == null) return;
+
+        threatStats.setText(String.format("Name: %s\nHP: %.1f\nPower: %.1f\nEnergy: %.1f",
+                threat.getName(), threat.getHp(), threat.getPower(), threat.getEnergy()));
+
+        if (threat instanceof DustVader) {
+            threatImage.setImageResource(R.drawable.sand);
+        } else if (threat instanceof ElectroMan) {
+            threatImage.setImageResource(R.drawable.electric);
+        } else if (threat instanceof SeragornTheSmasher) {
+            threatImage.setImageResource(R.drawable.smash);
+        }
+    }
+
     private void sendToMission() {
         if (crewListFragment == null) return;
         List<CrewMember> selected = crewListFragment.getSelectedCrew();
-        if (selected.isEmpty()) {
-            Toast.makeText(this, "Select members first!", Toast.LENGTH_SHORT).show();
+
+        if (!(selected.size() < 4 && selected.size() >= 2)) {
+            Toast.makeText(this, "You must select exactly 3 members to start a mission!", Toast.LENGTH_SHORT).show();
             return;
         }
 
+        //
         for (CrewMember member : selected) {
             Storage.getInstance().moveToMission(member.getId());
         }
 
-        setupFragment();
-        Toast.makeText(this, "Moved to Mission", Toast.LENGTH_SHORT).show();
+        // Navigate to FightActivity
+        Intent intent = new Intent(this, FightActivity.class);
+        startActivity(intent);
+        
+        Toast.makeText(this, "Mission Started! Entering Combat...", Toast.LENGTH_SHORT).show();
     }
 
     private void setupFragment() {
@@ -83,25 +116,8 @@ public class MissionControlActivity extends AppCompatActivity {
     }
 
     private void launchMission() {
-        if (crewListFragment == null) return;
-        List<CrewMember> selected = crewListFragment.getSelectedCrew();
-        if (selected.size() != 3) {
-            Toast.makeText(this, "You must select exactly 3 members!", Toast.LENGTH_SHORT).show();
-            return;
-        }
-
-        // Move them to mission area
-        for (CrewMember m : selected) {
-            Storage.getInstance().moveToMission(m.getId());
-        }
-
-        missionControl.launchMission(selected.get(0), selected.get(1), selected.get(2));
-        
-        // After mission, call the update logic
-        Storage.getInstance().onMissionFinished();
-
-        setupFragment();
-        Toast.makeText(this, "Mission Finished! Checking status...", Toast.LENGTH_LONG).show();
+        // Redundant since sendToMission now handles the transition
+        sendToMission();
     }
 
     private void setupNavigation() {

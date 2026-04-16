@@ -66,5 +66,9 @@ public class MainActivity extends AppCompatActivity {
         storage.recruitMember(Engineer.createEngineer("b"));
         storage.recruitMember(Scientist.createScientist("a"));
         storage.recruitMember(Wizard.createWizard("b"));
+
+        //create new threat
+        MissonControl missionControl = storage.getMissionControl();
+        missionControl.createNewThreat();
     }
 }
