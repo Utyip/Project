@@ -24,14 +24,26 @@ public class MissonControl {
         this.currentThreat = createNewThreat();
     }
 
+    /**
+     * Adds a crew member to the mission
+     * @param crewMember CrewMember to be added to the mission
+     */
     public void addCrewMember(CrewMember crewMember) {
         crewMembers.add(crewMember);
     }
 
+    /**
+     * Removes a crew member from the mission
+     * @param crewMember CrewMember to be removed from the mission
+     */
     public void removeCrewMember(CrewMember crewMember) {
         crewMembers.remove(crewMember);
     }
 
+    /**
+     * Creates a new random threat
+     * @return Threat
+     */
     public Threat createNewThreat() {
         Random random = new Random();
         int n = random.nextInt(3);
@@ -46,6 +58,10 @@ public class MissonControl {
         return currentThreat;
     }
 
+    /**
+     * Returns the current threat that the crew members are fighting
+     * @return Threat
+     */
     public Threat getCurrentThreat() {
         if (currentThreat == null) {
             createNewThreat();
@@ -53,6 +69,11 @@ public class MissonControl {
         return currentThreat;
     }
 
+    /**
+     * A normal attack done by the crewmembers
+     * @param crewMember CrewMember attacking
+     * @param threat Threat being attacked
+     */
     public void normalAttack(CrewMember crewMember, Threat threat) {
         if (crewMember.getEnergy() < 5) return;
 
@@ -62,6 +83,12 @@ public class MissonControl {
         crewMember.setEnergy(crewMember.getEnergy() - 5);
     }
 
+    /**
+     * A special attack done by the crewmembers which is unique for each crewmember
+     * @param specialAttacker CrewMember attacking
+     * @param usedMember CrewMember being used, for example a medic or engineer
+     * @param threat Threat being attacked
+     */
     public void specialAttack(CrewMember specialAttacker, CrewMember usedMember, Threat threat) {
         if (specialAttacker instanceof Engineer) {
             ((Engineer) specialAttacker).giveEnergy(usedMember);
@@ -76,6 +103,9 @@ public class MissonControl {
         }
     }
 
+    /**
+     * After the mission is completed, handles what to do with the crewmembers
+     */
     public void finishMission() {
         ArrayList<CrewMember> crewCopy = new ArrayList<>(crewMembers);
         for (CrewMember member : crewCopy) {
@@ -92,14 +122,26 @@ public class MissonControl {
         createNewThreat();
     }
 
+    /**
+     * Returns the list of crew members inside the mission
+     * @return List of crew members in the mission
+     */
     public ArrayList<CrewMember> getCrewMembers() {
         return crewMembers;
     }
 
+    /**
+     * Returns the number of missions that have been completed
+     * @return total missions completed by the crewmembers
+     */
     public static int getTotalColonyMissions() {
         return totalColonyMissions;
     }
 
+    /**
+     * Sets the number of missions that have been completed
+     * @param total total missions completed by the crewmembers
+     */
     public static void setTotalColonyMissions(int total) {
         totalColonyMissions = total;
     }

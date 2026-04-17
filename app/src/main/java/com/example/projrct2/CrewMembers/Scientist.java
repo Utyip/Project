@@ -10,6 +10,11 @@ public class Scientist extends CrewMember {
         super(id, name, specialization, status, skillLevel, experienceLevel, maxEnergy, energy, maxHP, hp, resilience, power, missionCompleted, victories, trainingSessionsTaken, maxPower, pause);
     }
 
+    /**
+    * Creates a scientist
+    *
+    * @param name Name of the Scientist
+    * @return Scientist*/
     public static Scientist createScientist(String name) {
         Random random = new Random();
         int skillLevel = random.nextInt(10) + 1;
@@ -36,7 +41,7 @@ public class Scientist extends CrewMember {
         );
     }
 
-
+    // Special Power of the Scientist: analyzes a threat, which makes the threat weaker
     public void analyze(Threat threat) {
         // Scientist can weaken a threat
         threat.hp -= 6;

@@ -41,6 +41,10 @@ public class Medbay {
         crewMember.setMaxEnergy(newMaxEnergy);
     }
 
+    /**
+     * Returns the list of crew members inside the medbay
+     * @return ArrayList<CrewMember>
+     */
     public ArrayList<CrewMember> getCrewMembers() {
         return crewMembers;
     }

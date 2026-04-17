@@ -8,17 +8,30 @@ public class Medic extends CrewMember {
         super(id, name, specialization, status, skillLevel, experienceLevel, maxEnergy, energy, maxHP, hp, resilience, power, missionCompleted, victories, trainingSessionsTaken, maxPower, pause);
     }
 
+    /**
+     * Medic revives the targeted crewmember
+     *
+     * @param target CrewMember to be revived*/
     public void reviveMember( CrewMember target) {
         target.setStatus("Alive");
         target.setHp(target.getMaxHP());
     }
 
+    /**
+     * Medic heals the targeted crewmember
+     *
+     * @param target CrewMember to be healed*/
     public void heal(CrewMember target) {
         // Medic can restore hp to themselves or a teammate
         double newHp = target.getHp() + 10;
         target.setHp(newHp);
     }
 
+    /**
+    * Creates a medic
+    *
+    * @param name Name of the Medic
+    * @return Medic*/
     public static Medic createMedic(String name) {
         Random random = new Random();
         int skillLevel = random.nextInt(10) + 1;

@@ -11,14 +11,23 @@ public class TraningArea {
         this.crewMembers = new ArrayList<>();
     }
 
+    /**
+     * Adds a crew member to the Training Arean
+     * @param crewMember Crew member to add to the training area*/
     public void addCrewMember(CrewMember crewMember) {
         crewMembers.add(crewMember);
     }
 
+    /**
+     * Removes a crew member from the Training arena
+     * @param crewMember Crew member to remove from the training area*/
     public void removeCrewMember(CrewMember crewMember) {
         crewMembers.remove(crewMember);
     }
 
+    /**
+     * Trains a crew member
+     * @param crewMember Crew member to train*/
     public void train(CrewMember crewMember) {
         // This method increases the member's experience
         crewMember.incrementTrainingSessionsTaken();
