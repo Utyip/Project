@@ -13,6 +13,13 @@
         android:background="#F5F5F5"
         app:layout_constraintTop_toTopOf="parent">
 
+        <Button
+            android:id="@+id/btnSaveGame"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Save Game"
+            android:layout_marginBottom="8dp" />
+
         <TextView
             android:id="@+id/tvTotalMissions"
             android:layout_width="wrap_content"

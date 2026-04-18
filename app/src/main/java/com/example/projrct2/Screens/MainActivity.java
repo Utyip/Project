@@ -18,9 +18,15 @@ import com.example.projrct2.CrewMembers.Medic;
 import com.example.projrct2.CrewMembers.Scientist;
 import com.example.projrct2.CrewMembers.Soldier;
 import com.example.projrct2.CrewMembers.Wizard;
+import com.example.projrct2.GameState;
 import com.example.projrct2.MissonControl;
 import com.example.projrct2.R;
 import com.example.projrct2.Storage;
+import com.google.gson.Gson;
+
+import java.io.FileInputStream;
+import java.io.IOException;
+import java.io.InputStreamReader;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -45,29 +51,54 @@ public class MainActivity extends AppCompatActivity {
                 Intent intent = new Intent(MainActivity.this, MissionControlActivity.class);
                 startActivity(intent);
             }
+        });
 
-
+        Button btnLoadGame = findViewById(R.id.btnLoadGame);
+        btnLoadGame.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                if (loadGame()) {
+                    Toast.makeText(MainActivity.this, "Game Loaded Successfully", Toast.LENGTH_SHORT).show();
+                    Intent intent = new Intent(MainActivity.this, MissionControlActivity.class);
+                    startActivity(intent);
+                } else {
+                    Toast.makeText(MainActivity.this, "No Save File Found", Toast.LENGTH_SHORT).show();
+                }
+            }
         });
 
     }
 
+    private boolean loadGame() {
+        try (FileInputStream fis = openFileInput("savegame.json");
+             InputStreamReader isr = new InputStreamReader(fis)) {
+            
+            Gson gson = new Gson();
+            GameState state = gson.fromJson(isr, GameState.class);
+            
+            if (state != null) {
+                Storage.getInstance().loadGameState(state);
+                return true;
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+        return false;
+    }
+
     private void prepareNewGame() {
-        // Clear old state
         Storage storage = Storage.getInstance();
         storage.clearAll();
 
-        //Reset stats
         MissonControl.setTotalColonyMissions(0);
         CrewMember.idCounter = 0;
 
-        //create new default members
         storage.recruitMember(Medic.createMedic("Pintér"));
         storage.recruitMember(Soldier.createSoldier("MC Isti"));
         storage.recruitMember(Engineer.createEngineer("b"));
         storage.recruitMember(Scientist.createScientist("a"));
         storage.recruitMember(Wizard.createWizard("b"));
 
-        //create new threat
         MissonControl missionControl = storage.getMissionControl();
         missionControl.createNewThreat();
     }
