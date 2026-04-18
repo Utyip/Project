@@ -19,8 +19,8 @@ public class Engineer extends CrewMember {
     public static Engineer createEngineer(String name) {
         Random random = new Random();
         int skillLevel = random.nextInt(10) + 1;
-        int maxEnergy = 23 * skillLevel;
-        int maxHP = 12 * skillLevel;
+        int maxEnergy = 90 + (5 * skillLevel);
+        int maxHP = 95 + (5 * skillLevel);
         return new Engineer(
                 idCounter++,
                 name,
@@ -32,12 +32,12 @@ public class Engineer extends CrewMember {
                 maxEnergy,
                 maxHP,
                 maxHP,
-                8,
-                5.0,
+                0,
+                50,
                 0,
                 0,
                 0,
-                5.0,
+                50,
                 0
         );
     }
@@ -45,7 +45,7 @@ public class Engineer extends CrewMember {
     // Special Power of the Engineer: gives energy to other crew members.
     public void giveEnergy(CrewMember teammate) {
         // Engineer gives energy to other crew members.
-        double newEnergy = teammate.getEnergy() + 10;
+        double newEnergy = teammate.getEnergy() + 40;
         teammate.setEnergy(newEnergy);
     }
 }

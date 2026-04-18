@@ -20,8 +20,8 @@ public class Scientist extends CrewMember {
     public static Scientist createScientist(String name) {
         Random random = new Random();
         int skillLevel = random.nextInt(10) + 1;
-        int maxEnergy = 20 * skillLevel;
-        int maxHP = 8 * skillLevel;
+        int maxEnergy =80 + (5 * skillLevel);
+        int maxHP = 70 + (5 * skillLevel);
         return new Scientist(
                 idCounter++,
                 name,
@@ -33,12 +33,12 @@ public class Scientist extends CrewMember {
                 maxEnergy,
                 maxHP,
                 maxHP,
-                8,
-                8.0,
+                0,
+                50,
                 0,
                 0,
                 0,
-                8.0,
+                50,
                 0
         );
     }
@@ -61,9 +61,8 @@ public class Scientist extends CrewMember {
 
     // Special Power of the Scientist: analyzes a threat, which makes the threat weaker
     public void analyze(Threat threat) {
-        threat.hp -= 6;
-        threat.energy -= 5;
-        threat.power -= 3;
-        threat.resilience -= 4;
+        threat.hp -= 25;
+        threat.energy -= 20;
+        threat.power -= 5;
     }
 }

@@ -93,11 +93,11 @@ public class MainActivity extends AppCompatActivity {
         MissonControl.setTotalColonyMissions(0);
         CrewMember.idCounter = 0;
 
-        storage.recruitMember(Medic.createMedic("Pintér"));
-        storage.recruitMember(Soldier.createSoldier("MC Isti"));
-        storage.recruitMember(Engineer.createEngineer("b"));
-        storage.recruitMember(Scientist.createScientist("a"));
-        storage.recruitMember(Wizard.createWizard("b"));
+        storage.recruitMember(Medic.createMedic("Dr.Bubó"));
+        storage.recruitMember(Soldier.createSoldier("Saddam Warf"));
+        storage.recruitMember(Engineer.createEngineer("Ranchhordas"));
+        storage.recruitMember(Scientist.createScientist("Micheal"));
+        storage.recruitMember(Wizard.createWizard("Gandalf lite"));
 
         MissonControl missionControl = storage.getMissionControl();
         missionControl.createNewThreat();

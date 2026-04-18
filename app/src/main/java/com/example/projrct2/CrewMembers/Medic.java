@@ -13,6 +13,7 @@ public class Medic extends CrewMember {
      *
      * @param target CrewMember to be revived*/
     public void reviveMember( CrewMember target) {
+
         target.setStatus("Alive");
         target.setHp(target.getMaxHP() * 0.5); // Revive with 50% HP
         target.setEnergy(target.getMaxEnergy() * 0.2); // Revive with 20% Energy
@@ -24,7 +25,7 @@ public class Medic extends CrewMember {
      * @param target CrewMember to be healed*/
     public void heal(CrewMember target) {
         // Medic can restore hp to themselves or a teammate
-        double newHp = target.getHp() + 15;
+        double newHp = target.getHp() + 40;
         if (newHp > target.getMaxHP()) newHp = target.getMaxHP();
         target.setHp(newHp);
     }
@@ -37,8 +38,8 @@ public class Medic extends CrewMember {
     public static Medic createMedic(String name) {
         Random random = new Random();
         int skillLevel = random.nextInt(10) + 1;
-        int maxEnergy = 10 * skillLevel;
-        int maxHP = 10 * skillLevel;
+        int maxEnergy = 80 + (5 * skillLevel);
+        int maxHP = 70 + (5 * skillLevel);
         return new Medic(
                 idCounter++,
                 name,
@@ -50,12 +51,12 @@ public class Medic extends CrewMember {
                 maxEnergy,
                 maxHP,
                 maxHP,
-                8,
-                5.0,
+                0,
+                40,
                 0,
                 0,
                 0,
-                5.0,
+                40,
                 0
         );
     }

@@ -13,8 +13,8 @@ public class Wizard extends CrewMember {
     public static Wizard createWizard(String name) {
         Random random = new Random();
         int skillLevel = random.nextInt(10) + 1;
-        int maxEnergy = 10 * skillLevel;
-        int maxHP = 10 * skillLevel;
+        int maxEnergy = 40 + (5 * skillLevel);
+        int maxHP = 60 + (5 * skillLevel);
         return new Wizard(
                 idCounter++,
                 name,
@@ -27,11 +27,11 @@ public class Wizard extends CrewMember {
                 maxHP,
                 maxHP,
                 8,
-                5.0,
+                55,
                 0,
                 0,
                 0,
-                5.0,
+                55,
                 0
         );
     }
@@ -39,9 +39,10 @@ public class Wizard extends CrewMember {
     public void freeze(Threat threat) {
         threat.skipTurns = 2;
     }
+
     // Special Power of the Wizard: weakens the threat
-    public void weakenThreat(Threat threat) {
-        threat.power =- 6;
-    }
+    //public void weakenThreat(Threat threat) {
+    //    threat.power =- 6;
+    //}
 
 }

@@ -17,8 +17,8 @@ public class Soldier extends CrewMember {
     public static Soldier createSoldier(String name) {
         Random random = new Random();
         int skillLevel = random.nextInt(10) + 1;
-        int maxEnergy = 20 * skillLevel;
-        int maxHP = 20 * skillLevel;
+        int maxEnergy =120 + (5 * skillLevel);
+        int maxHP = 120 + (5 * skillLevel);
         return new Soldier(
                 idCounter++,
                 name,
@@ -31,11 +31,11 @@ public class Soldier extends CrewMember {
                 maxHP,
                 maxHP,
                 8,
-                10.0,
+                60,
                 0,
                 0,
                 0,
-                10.0,
+                60,
                 0
         );
     }
@@ -43,7 +43,7 @@ public class Soldier extends CrewMember {
     // Special Power of the Soldier: attacks a threat with power
     public void powerStrike(Threat threat) {
         // Bigger attack
-        double damage = (getPower() * getSkillLevel()) / 5.0; // Double the normal attack roughly
+        double damage = (getPower() * getSkillLevel()) / 2; // Double the normal attack roughly
         threat.hp = Math.max(0, threat.getHp() - damage);
     }
 

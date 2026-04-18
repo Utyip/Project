@@ -49,11 +49,11 @@ public class MissonControl {
         int n = random.nextInt(3);
 
         if (n == 0) {
-            currentThreat = new DustVader("Dust Vader", 30,30,30,30,30,30,30);
+            currentThreat = new DustVader("Dust Vader", 50,0,150,150,170,170,30);
         } else if (n == 1) {
-            currentThreat = new ElectroMan("Electro Man",30,30,30,30,30,30,30);
+            currentThreat = new ElectroMan("Electro Man",60,0,170,170,190,190,40);
         } else {
-            currentThreat = new SeragornTheSmasher("Seragorn The Smasher",30,30,30,30,30,30,30);
+            currentThreat = new SeragornTheSmasher("Seragorn The Smasher",70,0,200,200,240,240,50);
         }
         return currentThreat;
     }
@@ -75,12 +75,12 @@ public class MissonControl {
      * @param threat Threat being attacked
      */
     public void normalAttack(CrewMember crewMember, Threat threat) {
-        if (crewMember.getEnergy() < 1) return;
+        if (crewMember.getEnergy() < 15) return;
 
         double damage = (crewMember.getPower() * crewMember.getSkillLevel()) / 10.0;
         threat.hp = Math.max(0, threat.getHp() - damage);
 
-        crewMember.setEnergy(crewMember.getEnergy() - 1);
+        crewMember.setEnergy(crewMember.getEnergy() - 15);
     }
 
 
@@ -93,28 +93,34 @@ public class MissonControl {
      */
     public void specialAttack(CrewMember specialAttacker, CrewMember target, Threat threat) {
         if (specialAttacker instanceof Engineer) {
+            specialAttacker.setEnergy(specialAttacker.getEnergy() - 30);
             ((Engineer) specialAttacker).giveEnergy(target);
         } else if (specialAttacker instanceof Medic) {
             if (target.getHp() <= 0) {
+                specialAttacker.setEnergy(specialAttacker.getEnergy() - 30);
                 ((Medic) specialAttacker).reviveMember(target);
             } else {
+                specialAttacker.setEnergy(specialAttacker.getEnergy() - 20);
                 ((Medic) specialAttacker).heal(target);
             }
         } else if (specialAttacker instanceof Scientist) {
+            specialAttacker.setEnergy(specialAttacker.getEnergy() - 30);
             ((Scientist) specialAttacker).scan(threat);
         } else if (specialAttacker instanceof Soldier) {
+            specialAttacker.setEnergy(specialAttacker.getEnergy() - 30);
             ((Soldier) specialAttacker).powerStrike(threat);
         } else if (specialAttacker instanceof Wizard) {
+            specialAttacker.setEnergy(specialAttacker.getEnergy() - 30);
             ((Wizard) specialAttacker).freeze(threat);
         }
         
-        specialAttacker.setEnergy(specialAttacker.getEnergy() - 3);
+        specialAttacker.setEnergy(specialAttacker.getEnergy() - 30);
     }
 
     public void medicHeal(CrewMember medic, CrewMember target) {
-        if (medic.getEnergy() < 1) return;
+        if (medic.getEnergy() < 20) return;
         ((Medic) medic).heal(target);
-        medic.setEnergy(medic.getEnergy() - 1);
+        medic.setEnergy(medic.getEnergy() - 20);
     }
 
     /**

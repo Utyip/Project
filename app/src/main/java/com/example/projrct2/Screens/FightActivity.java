@@ -138,25 +138,25 @@ public class FightActivity extends AppCompatActivity {
 
     private void updateButtons(CrewMember member) {
         if (member == null) {
-            normalAttackButton.setText("Attack (1 E)");
-            specialAttackButton.setText("Special (3 E)");
+            normalAttackButton.setText("Attack (15 E)");
+            specialAttackButton.setText("Special (30 E)");
             return;
         }
 
-        String normalText = "Attack (1 E)";
-        String specialText = "Special (3 E)";
+        String normalText = "Attack (15 E)";
+        String specialText = "Special (30 E)";
 
         if (member instanceof Medic) {
-            normalText = "Heal (1 E)";
-            specialText = "Revive (3 E)";
+            normalText = "Heal (20 E)";
+            specialText = "Revive (30 E)";
         } else if (member instanceof Engineer) {
-            specialText = "Give Energy (3 E)";
+            specialText = "Give Energy (30 E)";
         } else if (member instanceof Scientist) {
-            specialText = "Scan (" + ((Scientist) member).getSpecialUsesRemaining() + ") (3 E)";
+            specialText = "Scan (" + ((Scientist) member).getSpecialUsesRemaining() + ") (30 E)";
         } else if (member instanceof Soldier) {
-            specialText = "Super Attack (3 E)";
+            specialText = "Super Attack (30 E)";
         } else if (member instanceof Wizard) {
-            specialText = "Freeze (3 E)";
+            specialText = "Freeze (30 E)";
         }
 
         normalAttackButton.setText(normalText);
