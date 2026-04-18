@@ -54,42 +54,47 @@ public class MissonControl {
     }
 
     public void normalAttack(CrewMember crewMember, Threat threat) {
-        if (crewMember.getEnergy() < 5) return;
+        if (crewMember.getEnergy() < 1) return;
 
         double damage = (crewMember.getPower() * crewMember.getSkillLevel()) / 10.0;
         threat.hp = Math.max(0, threat.getHp() - damage);
 
-        crewMember.setEnergy(crewMember.getEnergy() - 5);
+        crewMember.setEnergy(crewMember.getEnergy() - 1);
     }
 
-    public void specialAttack(CrewMember specialAttacker, CrewMember usedMember, Threat threat) {
+    public void specialAttack(CrewMember specialAttacker, CrewMember target, Threat threat) {
+        if (specialAttacker.getEnergy() < 3) return;
+
         if (specialAttacker instanceof Engineer) {
-            ((Engineer) specialAttacker).giveEnergy(usedMember);
+            ((Engineer) specialAttacker).giveEnergy(target);
         } else if (specialAttacker instanceof Medic) {
-            ((Medic) specialAttacker).heal(usedMember);
+            if (target.getHp() <= 0) {
+                ((Medic) specialAttacker).reviveMember(target);
+            } else {
+                ((Medic) specialAttacker).heal(target);
+            }
         } else if (specialAttacker instanceof Scientist) {
-            ((Scientist) specialAttacker).analyze(threat);
+            ((Scientist) specialAttacker).scan(threat);
         } else if (specialAttacker instanceof Soldier) {
             ((Soldier) specialAttacker).powerStrike(threat);
         } else if (specialAttacker instanceof Wizard) {
-            ((Wizard) specialAttacker).weakenThreat(threat);
+            ((Wizard) specialAttacker).freeze(threat);
         }
+        
+        specialAttacker.setEnergy(specialAttacker.getEnergy() - 3);
+    }
+
+    public void medicHeal(CrewMember medic, CrewMember target) {
+        if (medic.getEnergy() < 1) return;
+        ((Medic) medic).heal(target);
+        medic.setEnergy(medic.getEnergy() - 1);
     }
 
     public void finishMission() {
-        ArrayList<CrewMember> crewCopy = new ArrayList<>(crewMembers);
-        for (CrewMember member : crewCopy) {
-            if (member.getHp() <= 0) {
-                // fallen members go to medbay for 3 rounds
-                Storage.getInstance().moveToMedbay(member.getId(), 3);
-            } else {
-                // healthy members go back to quarters
-                Storage.getInstance().moveToQuarters(member.getId());
-            }
-        }
-        crewMembers.clear();
         totalColonyMissions++;
-        createNewThreat();
+        // Check for victory (threat is dead)
+        boolean isVictory = currentThreat != null && currentThreat.getHp() <= 0;
+        Storage.getInstance().onMissionFinished(isVictory);
     }
 
     public ArrayList<CrewMember> getCrewMembers() {

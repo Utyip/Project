@@ -215,7 +215,7 @@ public class FightActivity extends AppCompatActivity {
             missionControl.normalAttack(actor, threat);
         }
 
-        //Update UI & Check Win
+        // Damage effect on Threat (Red Flash)
         flashThreatOverlay(Color.parseColor("#80FF0000"));
 
         onTurnFinished(actor);
