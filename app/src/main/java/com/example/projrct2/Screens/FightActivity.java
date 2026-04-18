@@ -43,8 +43,8 @@ public class FightActivity extends AppCompatActivity {
     private TextView tvThreatCurrentHP, tvThreatMaxHP, tvThreatCurrentEnergy, tvThreatMaxEnergy;
     private TextView tvThreatPower, tvThreatSpecialName, tvMonsterActionLog;
     private View threatOverlay;
-    private Button normalAttackButton;
-    private Button specialAttackButton;
+    private Button normalActionButton;
+    private Button specialActionButton;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -53,8 +53,8 @@ public class FightActivity extends AppCompatActivity {
 
         missionControl = Storage.getInstance().getMissionControl();
 
-        normalAttackButton = findViewById(R.id.normal_attack_button);
-        specialAttackButton = findViewById(R.id.special_attack_button);
+        normalActionButton = findViewById(R.id.normal_attack_button);
+        specialActionButton = findViewById(R.id.special_attack_button);
         Button abortMissionButton = findViewById(R.id.abort_mission_button);
 
         threatHPBar = findViewById(R.id.threat_hp_bar);
@@ -74,8 +74,8 @@ public class FightActivity extends AppCompatActivity {
         threatOverlay = findViewById(R.id.threatOverlay);
 
         abortMissionButton.setOnClickListener(v -> abortMission());
-        specialAttackButton.setOnClickListener(this::specialAttack);
-        normalAttackButton.setOnClickListener(this::normalAttack);
+        specialActionButton.setOnClickListener(this::specialAction);
+        normalActionButton.setOnClickListener(this::normalAction);
 
         updateThreatUI();
         setupFragment();
@@ -86,7 +86,7 @@ public class FightActivity extends AppCompatActivity {
         Threat threat = missionControl.getCurrentThreat();
         if (threat == null) return;
 
-        threatNameText.setText(threat.getName() + (threat.skipTurns > 0 ? " (Frozen)" : ""));
+        threatNameText.setText(threat.getName() + (threat.getSkipTurns() > 0 ? " (Frozen)" : ""));
         threatHPBar.setMax((int) threat.getMaxHp());
         threatHPBar.setProgress((int) threat.getHp());
         threatEnergyBar.setMax((int) threat.getMaxEnergy());
@@ -108,8 +108,7 @@ public class FightActivity extends AppCompatActivity {
             threatImage.setImageResource(R.drawable.smash);
         }
 
-        // Persistent Frozen Effect (Blue Overlay)
-        if (threat.skipTurns > 0) {
+        if (threat.getSkipTurns() > 0) {
             threatOverlay.setVisibility(View.VISIBLE);
             threatOverlay.setBackgroundColor(Color.parseColor("#800000FF")); 
         } else {
@@ -138,8 +137,8 @@ public class FightActivity extends AppCompatActivity {
 
     private void updateButtons(CrewMember member) {
         if (member == null) {
-            normalAttackButton.setText("Attack (15 E)");
-            specialAttackButton.setText("Special (30 E)");
+            normalActionButton.setText("Attack (15 E)");
+            specialActionButton.setText("Special (30 E)");
             return;
         }
 
@@ -159,8 +158,8 @@ public class FightActivity extends AppCompatActivity {
             specialText = "Freeze (30 E)";
         }
 
-        normalAttackButton.setText(normalText);
-        specialAttackButton.setText(specialText);
+        normalActionButton.setText(normalText);
+        specialActionButton.setText(specialText);
     }
 
     public void abortMission() {
@@ -168,11 +167,11 @@ public class FightActivity extends AppCompatActivity {
         finish();
     }
 
-    public void specialAttack(View view) {
+    public void specialAction(View view) {
         executeTurn(true);
     }
 
-    public void normalAttack(View view) {
+    public void normalAction(View view) {
         executeTurn(false);
     }
 
@@ -186,7 +185,7 @@ public class FightActivity extends AppCompatActivity {
         Threat threat = missionControl.getCurrentThreat();
 
         if (isSpecial) {
-            if (actor.getEnergy() < 3) {
+            if (actor.getEnergy() < 30) {
                 Toast.makeText(this, "Not enough energy!", Toast.LENGTH_SHORT).show();
                 return;
             }
@@ -199,25 +198,26 @@ public class FightActivity extends AppCompatActivity {
                     Toast.makeText(this, "No scans left this fight!", Toast.LENGTH_SHORT).show();
                     return;
                 }
-                missionControl.specialAttack(actor, null, threat);
-            } else {
-                missionControl.specialAttack(actor, null, threat);
             }
+            missionControl.specialAttack(actor, null, threat);
         } else {
-            if (actor.getEnergy() < 1) {
-                Toast.makeText(this, "Too tired!", Toast.LENGTH_SHORT).show();
-                return;
-            }
             if (actor instanceof Medic) {
+                if (actor.getEnergy() < 20) {
+                    Toast.makeText(this, "Not enough energy!", Toast.LENGTH_SHORT).show();
+                    return;
+                }
                 showTargetSelectionModal(actor, false);
                 return;
+            } else {
+                if (actor.getEnergy() < 15) {
+                    Toast.makeText(this, "Not enough energy!", Toast.LENGTH_SHORT).show();
+                    return;
+                }
+                missionControl.normalAttack(actor, threat);
             }
-            missionControl.normalAttack(actor, threat);
         }
 
-        // Damage effect on Threat (Red Flash)
         flashThreatOverlay(Color.parseColor("#80FF0000"));
-
         onTurnFinished(actor);
     }
 
@@ -232,13 +232,10 @@ public class FightActivity extends AppCompatActivity {
         androidx.recyclerview.widget.RecyclerView rvTargets = dialogView.findViewById(R.id.rvTargetList);
         rvTargets.setLayoutManager(new androidx.recyclerview.widget.LinearLayoutManager(this));
         
-        // Members in the fight
         ArrayList<CrewMember> allMembersInFight = new ArrayList<>(missionControl.getCrewMembers());
         ArrayList<CrewMember> targets = new ArrayList<>();
 
-        // Logic for filtering targets
         if (isSpecial && actor instanceof Medic) {
-            // Revive only shows dead people
             for (CrewMember m : allMembersInFight) {
                 if (m.getHp() <= 0) targets.add(m);
             }
@@ -267,8 +264,8 @@ public class FightActivity extends AppCompatActivity {
             
             if (isSpecial) {
                 missionControl.specialAttack(actor, target, missionControl.getCurrentThreat());
-            } else if (actor instanceof Medic) {
-                missionControl.medicHeal(actor, target);
+            } else {
+                missionControl.normalAttack(actor, target, missionControl.getCurrentThreat());
             }
             
             dialog.dismiss();
@@ -283,7 +280,7 @@ public class FightActivity extends AppCompatActivity {
         threatOverlay.setVisibility(View.VISIBLE);
         threatOverlay.postDelayed(() -> {
             Threat threat = missionControl.getCurrentThreat();
-            if (threat != null && threat.skipTurns > 0) {
+            if (threat != null && threat.getSkipTurns() > 0) {
                 threatOverlay.setBackgroundColor(Color.parseColor("#800000FF"));
             } else {
                 threatOverlay.setVisibility(View.GONE);
@@ -301,32 +298,27 @@ public class FightActivity extends AppCompatActivity {
         if (threat.getHp() <= 0) {
             Toast.makeText(this, "VICTORY!", Toast.LENGTH_LONG).show();
             missionControl.finishMission();
-            actor.setVictories(actor.getVictories() + 1);
             finish();
             return;
         }
 
-        // Threat Counter-Attack
-        normalAttackButton.setEnabled(false);
-        specialAttackButton.setEnabled(false);
+        normalActionButton.setEnabled(false);
+        specialActionButton.setEnabled(false);
         tvMonsterActionLog.setText("Threat is thinking...");
         
         threatImage.postDelayed(() -> {
-            if (threat.skipTurns > 0) {
-                 threat.attack(actor, missionControl.getCrewMembers()); 
-                 updateThreatUI();
+            threat.takeTurn(actor, missionControl.getCrewMembers());
+            updateThreatUI();
+            
+            if (threat.getSkipTurns() > 0 && threat.getLastAction().equals("Frozen")) {
                  tvMonsterActionLog.setText("Threat is Frozen!");
             } else {
-                threat.attack(actor, missionControl.getCrewMembers());
-                updateThreatUI();
-                
                 String log = threat.getLastAction() + " (Cost: " + threat.getLastActionCost() + ")";
                 tvMonsterActionLog.setText("Threat used: " + log);
                 
                 if (threat.getLastAction().equals("Normal Attack")) {
                     crewListFragment.flashDamage(actor.getId());
                 } else {
-                    // Special hits everyone
                     crewListFragment.flashDamageMultiple(missionControl.getCrewMembers());
                 }
             }
@@ -334,8 +326,8 @@ public class FightActivity extends AppCompatActivity {
             crewListFragment.clearSelection(); 
             crewListFragment.refresh();
             
-            normalAttackButton.setEnabled(true);
-            specialAttackButton.setEnabled(true);
+            normalActionButton.setEnabled(true);
+            specialActionButton.setEnabled(true);
 
             if (actor.getHp() <= 0) {
                 Toast.makeText(this, actor.getName() + " has fallen!", Toast.LENGTH_SHORT).show();

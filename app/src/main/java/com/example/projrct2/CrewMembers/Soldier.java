@@ -1,12 +1,19 @@
 package com.example.projrct2.CrewMembers;
 
 import com.example.projrct2.Threat.Threat;
-
 import java.util.Random;
 
 public class Soldier extends CrewMember {
     public Soldier(int id, String name, String specialization, String status, int skillLevel, int experienceLevel, double maxEnergy, double energy, double maxHP, double hp, int resilience, double power, int missionCompleted, int victories, int trainingSessionsTaken, double maxPower, int pause) {
         super(id, name, specialization, status, skillLevel, experienceLevel, maxEnergy, energy, maxHP, hp, resilience, power, missionCompleted, victories, trainingSessionsTaken, maxPower, pause);
+    }
+
+    @Override
+    public void performSpecialAction(CrewMember target, Threat threat) {
+        if (this.getEnergy() >= 30) {
+            powerStrike(threat);
+            this.setEnergy(this.getEnergy() - 30);
+        }
     }
 
     /**
@@ -41,10 +48,10 @@ public class Soldier extends CrewMember {
     }
 
     // Special Power of the Soldier: attacks a threat with power
-    public void powerStrike(Threat threat) {
+    private void powerStrike(Threat threat) {
         // Bigger attack
-        double damage = (getPower() * getSkillLevel()) / 2; // Double the normal attack roughly
-        threat.hp = Math.max(0, threat.getHp() - damage);
+        double damage = (getPower() * getSkillLevel()) / 2.0; // Double the normal attack roughly
+        threat.takeDamage(damage);
     }
 
 }

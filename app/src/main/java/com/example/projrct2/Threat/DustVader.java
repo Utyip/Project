@@ -11,13 +11,13 @@ public class DustVader extends Threat {
 
     @Override
     protected boolean canUseSpecial() {
-        return this.energy >= 12;
+        return this.getEnergy() >= 12;
     }
 
     @Override
     protected void useSpecial(List<CrewMember> allMembers) {
         int cost = 12;
-        this.energy -= cost;
+        this.setEnergy(this.getEnergy() - cost);
         this.lastAction = "Dust Storm";
         this.lastActionCost = cost;
         
@@ -37,8 +37,7 @@ public class DustVader extends Threat {
         return "Hits all members for 5 HP and drains 4 Energy.";
     }
 
-    // A power of the threat which heals the threat.
     public void heal() {
-        this.hp += 7;
+        this.setHp(this.getHp() + 7);
     }
 }

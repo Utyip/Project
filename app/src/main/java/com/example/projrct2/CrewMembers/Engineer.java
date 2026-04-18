@@ -1,5 +1,6 @@
 package com.example.projrct2.CrewMembers;
 
+import com.example.projrct2.Threat.Threat;
 import java.util.Random;
 
 public class Engineer extends CrewMember {
@@ -8,7 +9,13 @@ public class Engineer extends CrewMember {
         super(id, name, specialization, status, skillLevel, experienceLevel, maxEnergy, energy, maxHP, hp, resilience, power, missionCompleted, victories, trainingSessionsTaken, maxPower, pause);
     }
 
-    public void repair(CrewMember teammate) {}
+    @Override
+    public void performSpecialAction(CrewMember target, Threat threat) {
+        if (this.getEnergy() >= 30 && target != null) {
+            giveEnergy(target);
+            this.setEnergy(this.getEnergy() - 30);
+        }
+    }
 
     /**
     * Creates an engineer
@@ -43,9 +50,9 @@ public class Engineer extends CrewMember {
     }
 
     // Special Power of the Engineer: gives energy to other crew members.
-    public void giveEnergy(CrewMember teammate) {
+    private void giveEnergy(CrewMember teammate) {
         // Engineer gives energy to other crew members.
         double newEnergy = teammate.getEnergy() + 40;
-        teammate.setEnergy(newEnergy);
+        teammate.setEnergy(Math.min(teammate.getMaxEnergy(), newEnergy));
     }
 }

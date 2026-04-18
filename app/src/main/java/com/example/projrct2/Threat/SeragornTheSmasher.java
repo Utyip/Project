@@ -11,13 +11,13 @@ public class SeragornTheSmasher extends Threat {
 
     @Override
     protected boolean canUseSpecial() {
-        return this.energy >= 12;
+        return this.getEnergy() >= 12;
     }
 
     @Override
     protected void useSpecial(List<CrewMember> allMembers) {
         int cost = 12;
-        this.energy -= cost;
+        this.setEnergy(this.getEnergy() - cost);
         this.lastAction = "Smash Hit";
         this.lastActionCost = cost;
         
@@ -31,8 +31,12 @@ public class SeragornTheSmasher extends Threat {
         return "Smash Hit";
     }
 
-    // A power of the threat which heals the threat.
+    @Override
+    public String getSpecialPowerDescription() {
+        return "Hits all members for 10 HP.";
+    }
+
     public void heal() {
-        this.hp += 7;
+        this.setHp(this.getHp() + 7);
     }
 }

@@ -1,5 +1,6 @@
 package com.example.projrct2.CrewMembers;
 
+import com.example.projrct2.Threat.Threat;
 import java.io.Serializable;
 
 public abstract class CrewMember implements Serializable {
@@ -115,4 +116,17 @@ public abstract class CrewMember implements Serializable {
     public double getMaxPower() {
         return maxPower;
     }
+
+    protected void attack(Threat threat) {
+        if (this.energy < 15) return;
+        double damage = (this.power * this.skillLevel) / 10.0;
+        threat.takeDamage(damage);
+        this.energy -= 15;
+    }
+
+    public void performNormalAction(CrewMember target, Threat threat) {
+        attack(threat);
+    }
+
+    public abstract void performSpecialAction(CrewMember target, Threat threat);
 }
