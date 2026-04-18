@@ -27,6 +27,7 @@ public class CrewListFragment extends Fragment {
     private List<CrewMember> crewList = new ArrayList<>();
     private String pageType = CrewAdapter.PAGE_QUARTERS;
     private int maxSelection = -1;
+    private CrewAdapter.OnMemberSelectedListener selectionListener;
 
     public static CrewListFragment newInstance(ArrayList<CrewMember> members) {
         return newInstance(members, CrewAdapter.PAGE_QUARTERS, -1);
@@ -40,6 +41,13 @@ public class CrewListFragment extends Fragment {
         args.putInt("maxSelection", maxSelection);
         fragment.setArguments(args);
         return fragment;
+    }
+
+    public void setOnMemberSelectedListener(CrewAdapter.OnMemberSelectedListener listener) {
+        this.selectionListener = listener;
+        if (adapter != null) {
+            adapter.setOnMemberSelectedListener(listener);
+        }
     }
 
     @Nullable
@@ -74,11 +82,36 @@ public class CrewListFragment extends Fragment {
         adapter = new CrewAdapter(crewList);
         adapter.setPageType(pageType);
         adapter.setMaxSelection(maxSelection);
+        adapter.setOnMemberSelectedListener(selectionListener);
         rvCrewMembers.setLayoutManager(new LinearLayoutManager(getContext()));
         rvCrewMembers.setAdapter(adapter);
     }
 
     public List<CrewMember> getSelectedCrew() {
         return adapter != null ? adapter.getSelectedMembers() : new ArrayList<>();
+    }
+
+    public void refresh() {
+        if (adapter != null) {
+            adapter.notifyDataSetChanged();
+        }
+    }
+
+    public void clearSelection() {
+        if (adapter != null) {
+            adapter.clearSelection();
+        }
+    }
+
+    public void flashDamage(int memberId) {
+        if (adapter != null) {
+            adapter.flashDamage(memberId);
+        }
+    }
+
+    public void flashDamageMultiple(List<CrewMember> members) {
+        if (adapter != null) {
+            adapter.flashDamageMultiple(members);
+        }
     }
 }

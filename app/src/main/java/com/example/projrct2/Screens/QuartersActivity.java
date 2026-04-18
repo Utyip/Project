@@ -54,14 +54,6 @@ public class QuartersActivity extends AppCompatActivity {
             }
         });
 
-        Button btnRest = findViewById(R.id.btnRest);
-        btnRest.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                restSelectedMembers();
-            }
-        });
-
         Button btnSendToMedbay = findViewById(R.id.btnSendToMedbay);
         btnSendToMedbay.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -170,21 +162,6 @@ public class QuartersActivity extends AppCompatActivity {
                 .commit();
     }
 
-    private void restSelectedMembers() {
-        if (crewListFragment == null) return;
-        List<CrewMember> selected = crewListFragment.getSelectedCrew();
-        if (selected.isEmpty()) {
-            Toast.makeText(this, "Select members first!", Toast.LENGTH_SHORT).show();
-            return;
-        }
-
-        for (CrewMember member : selected) {
-            member.restoreStats();
-        }
-        setupFragment();
-        Toast.makeText(this, "Selected members rested!", Toast.LENGTH_SHORT).show();
-    }
-
     private void sendToMedbay() {
         if (crewListFragment == null) return;
         List<CrewMember> selected = crewListFragment.getSelectedCrew();
@@ -194,7 +171,7 @@ public class QuartersActivity extends AppCompatActivity {
         }
 
         for (CrewMember member : selected) {
-            Storage.getInstance().moveToMedbay(member.getId());
+            Storage.getInstance().moveToMedbay(member.getId(),1);
         }
 
         setupFragment();

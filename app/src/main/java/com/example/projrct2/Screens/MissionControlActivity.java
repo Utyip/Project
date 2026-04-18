@@ -69,12 +69,22 @@ public class MissionControlActivity extends AppCompatActivity {
 
     }
 
+    @Override
+    protected void onResume() {
+        super.onResume();
+        updateThreatUI();
+        if (crewListFragment != null) {
+            crewListFragment.refresh();
+        }
+    }
+
     private void updateThreatUI() {
         Threat threat = missionControl.getCurrentThreat();
         if (threat == null) return;
 
-        threatStats.setText(String.format("Name: %s\nHP: %.1f\nPower: %.1f\nEnergy: %.1f",
-                threat.getName(), threat.getHp(), threat.getPower(), threat.getEnergy()));
+        threatStats.setText(String.format("Name: %s\nHP: %.1f\nPower: %.1f\nEnergy: %.1f\n\nSpecial: %s\nDesc: %s",
+                threat.getName(), threat.getHp(), threat.getPower(), threat.getEnergy(),
+                threat.getSpecialAttackName(), threat.getSpecialPowerDescription()));
 
         if (threat instanceof DustVader) {
             threatImage.setImageResource(R.drawable.sand);

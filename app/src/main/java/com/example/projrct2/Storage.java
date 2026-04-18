@@ -65,11 +65,6 @@ public class Storage {
         }
     }
 
-    public void moveToMedbay(int id) {
-        //if the user sends them manually then 1 round
-        moveToMedbay(id, 1);
-    }
-
     public void moveToMedbay(int id, int duration) {
         CrewMember member = allMembers.get(id);
         if (member != null) {
@@ -90,13 +85,21 @@ public class Storage {
         }
     }
 
-
-    public void onMissionFinished() {
+    public void onMissionFinished(boolean isVictory) {
         int currentMissions = MissonControl.getTotalColonyMissions();
 
         // Check mission crew
         List<CrewMember> missionCrew = new ArrayList<>(missionControl.getCrewMembers());
         for (CrewMember member : missionCrew) {
+            // After a fight: exp +5, missions +1
+            member.setExperienceLevel(member.getExperienceLevel() + 5);
+            member.setMissionCompleted(member.getMissionCompleted() + 1);
+            
+            // If victory: wins +1 (even if dead)
+            if (isVictory) {
+                member.setVictories(member.getVictories() + 1);
+            }
+
             if (member.getHp() <= 0) {
                 // Died in mission: send to medbay for 3 rounds
                 totalDeaths++;
@@ -106,22 +109,22 @@ public class Storage {
             }
         }
 
-        // Check all members and restore 20 energy
-        for (CrewMember member : allMembers.values()) {
-            double newEnergy = Math.min(member.getMaxEnergy(), member.getEnergy() + 1);
+        // Quarters energy regen: 20% of max
+        for (CrewMember member : quarters.getCrewMembers()) {
+            double regen = member.getMaxEnergy() * 0.2;
+            double newEnergy = Math.min(member.getMaxEnergy(), member.getEnergy() + regen);
             member.setEnergy(newEnergy);
         }
 
-        //Check Medbay
         List<CrewMember> medbayCrew = new ArrayList<>(medbay.getCrewMembers());
         for (CrewMember member : medbayCrew) {
             if (MissonControl.getTotalColonyMissions() >= member.getPause()) {
                 medbay.healToLife(member);
+                // When moving back to quarters from medbay, HP and Energy are full (handled in healToLife)
                 moveToQuarters(member.getId());
             }
         }
 
-        //Check Training Area
         List<CrewMember> trainingCrew = new ArrayList<>(trainingArea.getCrewMembers());
         for (CrewMember member : trainingCrew) {
             if (MissonControl.getTotalColonyMissions() >= member.getPause()) {
@@ -130,14 +133,6 @@ public class Storage {
             }
         }
         missionControl.createNewThreat();
-    }
-
-    public void removeMemberPermanently(int id) {
-        CrewMember member = allMembers.get(id);
-        if (member != null) {
-            removeFromAllAreas(member);
-            allMembers.remove(id);
-        }
     }
 
     public void clearAll() {
@@ -149,14 +144,40 @@ public class Storage {
         totalDeaths = 0;
     }
 
-    // Getters for the Area Objects
+    public void loadGameState(GameState state) {
+        clearAll();
+        MissonControl.setTotalColonyMissions(state.totalMissions);
+        this.totalDeaths = state.totalDeaths;
+        CrewMember.idCounter = state.idCounter;
+
+        for (GameState.MemberData data : state.quartersMembers) {
+            CrewMember m = data.toCrewMember();
+            allMembers.put(m.getId(), m);
+            quarters.addCrewMember(m);
+        }
+        for (GameState.MemberData data : state.medbayMembers) {
+            CrewMember m = data.toCrewMember();
+            allMembers.put(m.getId(), m);
+            medbay.addCrewMember(m);
+        }
+        for (GameState.MemberData data : state.trainingMembers) {
+            CrewMember m = data.toCrewMember();
+            allMembers.put(m.getId(), m);
+            trainingArea.addCrewMember(m);
+        }
+        for (GameState.MemberData data : state.missionMembers) {
+            CrewMember m = data.toCrewMember();
+            allMembers.put(m.getId(), m);
+            missionControl.addCrewMember(m);
+        }
+        missionControl.createNewThreat();
+    }
+
     public Quarters getQuarters() { return quarters; }
     public TraningArea getTrainingArea() { return trainingArea; }
     public MissonControl getMissionControl() { return missionControl; }
     public Medbay getMedbay() { return medbay; }
-    
     public int getTotalDeaths() { return totalDeaths; }
-
     public ArrayList<CrewMember> getAllMembersList() {
         return new ArrayList<>(allMembers.values());
     }

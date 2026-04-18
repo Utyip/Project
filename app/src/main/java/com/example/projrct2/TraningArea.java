@@ -20,13 +20,18 @@ public class TraningArea {
     }
 
     public void train(CrewMember crewMember) {
-        // This method increases the member's experience
-        crewMember.incrementTrainingSessionsTaken();
-
-        int newExp = crewMember.getExperienceLevel() + 10;
+        // Increases the member's experience by 2
+        int newExp = crewMember.getExperienceLevel() + 2;
         crewMember.setExperienceLevel(newExp);
 
-        crewMember.incrementTrainingSessions();
+        // Increases Max HP and Max Energy by 20%
+        double newMaxHp = crewMember.getMaxHP() * 1.2;
+        double newMaxEnergy = crewMember.getMaxEnergy() * 1.2;
+        
+        crewMember.setMaxHP(newMaxHp);
+        crewMember.setMaxEnergy(newMaxEnergy);
+
+        crewMember.incrementTrainingSessionsTaken();
     }
 
     public ArrayList<CrewMember> getCrewMembers() {

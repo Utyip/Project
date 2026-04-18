@@ -1,29 +1,37 @@
 package com.example.projrct2.Threat;
 
 import com.example.projrct2.CrewMembers.CrewMember;
-
 import java.util.List;
 
-public class SeragornTheSmasher extends Threat{
+public class SeragornTheSmasher extends Threat {
 
     public SeragornTheSmasher(String name, float skill, int resilience, float energy, float maxEnergy, float hp, float maxHp, float power) {
-        super( name, skill, resilience, energy, maxEnergy, hp, maxHp, power);
+        super(name, skill, resilience, energy, maxEnergy, hp, maxHp, power);
     }
 
-    public void smashHit(List<CrewMember> crewMembersToSmash) {
+    @Override
+    protected boolean canUseSpecial() {
+        return this.energy >= 12;
+    }
 
-        // Special power of the threats which gives a big blow to all the crewmembers
-        for (CrewMember crewMemberToSmash : crewMembersToSmash) {
-            double newHp = crewMemberToSmash.getHp() - 10;
-            crewMemberToSmash.setHp(newHp);
+    @Override
+    protected void useSpecial(List<CrewMember> allMembers) {
+        int cost = 12;
+        this.energy -= cost;
+        this.lastAction = "Smash Hit";
+        this.lastActionCost = cost;
+        
+        for (CrewMember cm : allMembers) {
+            cm.setHp(cm.getHp() - 10);
         }
+    }
 
-        this.energy =- 9;
-
+    @Override
+    public String getSpecialAttackName() {
+        return "Smash Hit";
     }
 
     public void heal() {
         this.hp += 7;
     }
-
 }
