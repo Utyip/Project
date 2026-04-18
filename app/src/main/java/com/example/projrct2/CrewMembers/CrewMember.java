@@ -4,23 +4,23 @@ import java.io.Serializable;
 
 public abstract class CrewMember implements Serializable {
 
-    private int id;
-    public static int idCounter;
-    private String name;
-    private String specialization;
-    private String status;
-    private int skillLevel;
-    private int experienceLevel;
-    private double maxEnergy;
-    private double energy;
-    private double maxHP;
-    private double hp;
-    private int resilience;
-    private double maxPower;
-    private double power;
-    private int missionCompleted;
-    private int victories;
-    private int trainingSessionsTaken;
+    private int id; // Id of the crew member
+    public static int idCounter; // Used to count the total numbers of crew members
+    private String name; // Name of the crew member
+    private String specialization; // Specialization of the crew member
+    private String status; // Status of the crew member
+    private int skillLevel; // Current skill level of the crew member
+    private int experienceLevel; // Current experience level of the crew member
+    private double maxEnergy; // Maximum energy of the crew member
+    private double energy; // Current Energy of the crew member
+    private double maxHP; // Maximum HP of the crew member
+    private double hp; // Current HP of the crew member
+    private int resilience; // Current resilience of the crew member
+    private double maxPower; // Maximum power of the crew member
+    private double power; // Current power of the crew member
+    private int missionCompleted; // Number of missions completed by the crew member
+    private int victories; // Number of victories by the crew member
+    private int trainingSessionsTaken; // Number of training sessions taken by the crew member
     private int pause;
 
 
@@ -44,6 +44,8 @@ public abstract class CrewMember implements Serializable {
         this.trainingSessionsTaken = trainingSessionsTaken;
         this.pause=pause;
     }
+
+    // Getters and Setter for the crewmembers attributes
 
     public int getId() { return id; }
     public void setId(int id) { this.id = id; }

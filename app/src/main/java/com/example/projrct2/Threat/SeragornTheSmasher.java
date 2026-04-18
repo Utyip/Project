@@ -31,6 +31,7 @@ public class SeragornTheSmasher extends Threat {
         return "Smash Hit";
     }
 
+    // A power of the threat which heals the threat.
     public void heal() {
         this.hp += 7;
     }

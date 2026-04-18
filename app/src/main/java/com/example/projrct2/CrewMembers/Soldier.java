@@ -9,6 +9,11 @@ public class Soldier extends CrewMember {
         super(id, name, specialization, status, skillLevel, experienceLevel, maxEnergy, energy, maxHP, hp, resilience, power, missionCompleted, victories, trainingSessionsTaken, maxPower, pause);
     }
 
+    /**
+    * Creates a soldier
+    *
+    * @param name Name of the Soldier
+    * @return Soldier*/
     public static Soldier createSoldier(String name) {
         Random random = new Random();
         int skillLevel = random.nextInt(10) + 1;
@@ -34,6 +39,8 @@ public class Soldier extends CrewMember {
                 0
         );
     }
+
+    // Special Power of the Soldier: attacks a threat with power
     public void powerStrike(Threat threat) {
         // Bigger attack
         double damage = (getPower() * getSkillLevel()) / 5.0; // Double the normal attack roughly

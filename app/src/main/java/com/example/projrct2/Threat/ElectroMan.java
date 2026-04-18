@@ -37,6 +37,7 @@ public class ElectroMan extends Threat {
         return "Hits all members for 4 HP and reduces their Power by 5.";
     }
 
+    // A power of the threat which heals the threat.
     public void heal() {
         this.hp += 7;
     }

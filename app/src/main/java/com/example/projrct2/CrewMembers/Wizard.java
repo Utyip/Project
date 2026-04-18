@@ -39,8 +39,9 @@ public class Wizard extends CrewMember {
     public void freeze(Threat threat) {
         threat.skipTurns = 2;
     }
-
+    // Special Power of the Wizard: weakens the threat
     public void weakenThreat(Threat threat) {
-        threat.power -= 6;
+        threat.power =- 6;
     }
+
 }

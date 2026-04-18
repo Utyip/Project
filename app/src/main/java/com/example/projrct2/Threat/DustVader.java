@@ -37,6 +37,7 @@ public class DustVader extends Threat {
         return "Hits all members for 5 HP and drains 4 Energy.";
     }
 
+    // A power of the threat which heals the threat.
     public void heal() {
         this.hp += 7;
     }
