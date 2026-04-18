@@ -50,6 +50,10 @@ public class QuartersActivity extends AppCompatActivity {
         btnRecruitMember.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
+                if (Storage.getInstance().getRecruitsThisRound() >= 2) {
+                    Toast.makeText(QuartersActivity.this, "You can only recruit 2 members between fights!", Toast.LENGTH_SHORT).show();
+                    return;
+                }
                 showRecruitDialog();
             }
         });

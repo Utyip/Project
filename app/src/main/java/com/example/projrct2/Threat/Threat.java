@@ -63,10 +63,12 @@ public class Threat {
         } else {
             this.energy = 0;
         }
+        attack(crewMember);
     }
         
     // Attack method for the threats to attack the crew members
     public void attack(CrewMember crewMember) {
+        int cost = 5;
         double damage = this.power - (crewMember.getResilience() / 2.0);
         if (damage < 1) damage = 1;
 

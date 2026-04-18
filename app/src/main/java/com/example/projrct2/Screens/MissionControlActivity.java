@@ -99,8 +99,8 @@ public class MissionControlActivity extends AppCompatActivity {
         if (crewListFragment == null) return;
         List<CrewMember> selected = crewListFragment.getSelectedCrew();
 
-        if (!(selected.size() < 4 && selected.size() >= 2)) {
-            Toast.makeText(this, "You must select exactly 3 members to start a mission!", Toast.LENGTH_SHORT).show();
+        if (selected.size() < 2 || selected.size() > 5) {
+            Toast.makeText(this, "You must select between 2 and 5 members to start a mission!", Toast.LENGTH_SHORT).show();
             return;
         }
 
@@ -118,8 +118,8 @@ public class MissionControlActivity extends AppCompatActivity {
 
     private void setupFragment() {
         ArrayList<CrewMember> allMembers = quarters.getCrewMembers();
-        // Mission control selection limit: 4
-        crewListFragment = CrewListFragment.newInstance(allMembers, CrewAdapter.PAGE_MISSION, 4);
+        // Mission control selection limit: 5
+        crewListFragment = CrewListFragment.newInstance(allMembers, CrewAdapter.PAGE_MISSION, 5);
         getSupportFragmentManager().beginTransaction()
                 .replace(R.id.fragment_container, crewListFragment)
                 .commit();

@@ -83,17 +83,15 @@ public class MissonControl {
         crewMember.setEnergy(crewMember.getEnergy() - 1);
     }
 
-    public void specialAttack(CrewMember specialAttacker, CrewMember target, Threat threat) {
-        if (specialAttacker.getEnergy() < 3) return;
-    }
+
 
     /**
      * A special attack done by the crewmembers which is unique for each crewmember
      * @param specialAttacker CrewMember attacking
-     * @param usedMember CrewMember being used, for example a medic or engineer
+     * @param target CrewMember being used, for example a medic or engineer
      * @param threat Threat being attacked
      */
-    public void specialAttack(CrewMember specialAttacker, CrewMember usedMember, Threat threat) {
+    public void specialAttack(CrewMember specialAttacker, CrewMember target, Threat threat) {
         if (specialAttacker instanceof Engineer) {
             ((Engineer) specialAttacker).giveEnergy(target);
         } else if (specialAttacker instanceof Medic) {

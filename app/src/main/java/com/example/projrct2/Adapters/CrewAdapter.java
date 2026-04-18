@@ -8,6 +8,7 @@ import android.view.ViewGroup;
 import android.widget.CheckBox;
 import android.widget.ImageView;
 import android.widget.ProgressBar;
+import android.widget.RadioButton;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -131,6 +132,7 @@ public class CrewAdapter extends RecyclerView.Adapter<CrewAdapter.CrewViewHolder
 
         // Reset visibility
         holder.cbSelect.setVisibility(View.GONE);
+        holder.rbSelect.setVisibility(View.GONE);
         holder.llProgressSection.setVisibility(View.GONE);
         holder.tvDetailedStats.setVisibility(View.GONE);
         holder.pbTaskProgress.setVisibility(View.VISIBLE);
@@ -143,31 +145,48 @@ public class CrewAdapter extends RecyclerView.Adapter<CrewAdapter.CrewViewHolder
         int totalMissions = MissonControl.getTotalColonyMissions();
 
         if (PAGE_QUARTERS.equals(pageType) || PAGE_MISSION.equals(pageType) || PAGE_FIGHT.equals(pageType)) {
-            holder.cbSelect.setVisibility(View.VISIBLE);
-            holder.cbSelect.setOnCheckedChangeListener(null);
-            holder.cbSelect.setChecked(selectedMembers.contains(member));
-
-            if (PAGE_FIGHT.equals(pageType) && isFallen && !isTargetSelection) {
-                holder.cbSelect.setEnabled(false);
-            } else {
-                holder.cbSelect.setEnabled(true);
-            }
-
-            holder.cbSelect.setOnClickListener(v -> {
-                boolean isChecked = holder.cbSelect.isChecked();
-                if (isChecked) {
-                    if (maxSelection > 0 && selectedMembers.size() >= maxSelection) {
-                        holder.cbSelect.setChecked(false);
-                        Toast.makeText(v.getContext(), "Limit reached!", Toast.LENGTH_SHORT).show();
-                    } else {
-                        selectedMembers.add(member);
-                        if (listener != null) listener.onMemberSelected(member, true);
-                    }
+            boolean useRadio = PAGE_FIGHT.equals(pageType);
+            
+            if (useRadio) {
+                holder.rbSelect.setVisibility(View.VISIBLE);
+                holder.rbSelect.setOnCheckedChangeListener(null);
+                holder.rbSelect.setChecked(selectedMembers.contains(member));
+                
+                if (isFallen && !isTargetSelection) {
+                    holder.rbSelect.setEnabled(false);
                 } else {
-                    selectedMembers.remove(member);
-                    if (listener != null) listener.onMemberSelected(member, false);
+                    holder.rbSelect.setEnabled(true);
                 }
-            });
+                
+                holder.rbSelect.setOnClickListener(v -> {
+                    selectedMembers.clear();
+                    selectedMembers.add(member);
+                    notifyDataSetChanged();
+                    if (listener != null) listener.onMemberSelected(member, true);
+                });
+            } else {
+                holder.cbSelect.setVisibility(View.VISIBLE);
+                holder.cbSelect.setOnCheckedChangeListener(null);
+                holder.cbSelect.setChecked(selectedMembers.contains(member));
+
+                holder.cbSelect.setEnabled(true);
+
+                holder.cbSelect.setOnClickListener(v -> {
+                    boolean isChecked = holder.cbSelect.isChecked();
+                    if (isChecked) {
+                        if (maxSelection > 0 && selectedMembers.size() >= maxSelection) {
+                            holder.cbSelect.setChecked(false);
+                            Toast.makeText(v.getContext(), "Limit reached!", Toast.LENGTH_SHORT).show();
+                        } else {
+                            selectedMembers.add(member);
+                            if (listener != null) listener.onMemberSelected(member, true);
+                        }
+                    } else {
+                        selectedMembers.remove(member);
+                        if (listener != null) listener.onMemberSelected(member, false);
+                    }
+                });
+            }
         }
 
         if (PAGE_MEDBAY.equals(pageType)) {
@@ -242,6 +261,7 @@ public class CrewAdapter extends RecyclerView.Adapter<CrewAdapter.CrewViewHolder
         TextView tvName, tvStats, tvPower, tvSpecialization, tvStatusMessage, tvDetailedStats;
         TextView tvCurrentHP, tvMaxHP, tvCurrentEnergy, tvMaxEnergy;
         CheckBox cbSelect;
+        RadioButton rbSelect;
         ProgressBar pbTaskProgress, pbHP, pbEnergy;
         View llProgressSection, clHPLabels, clEnergyLabels, damageOverlay;
         ImageView ivCrewImage;
@@ -253,6 +273,7 @@ public class CrewAdapter extends RecyclerView.Adapter<CrewAdapter.CrewViewHolder
             tvPower = itemView.findViewById(R.id.tvPower);
             tvSpecialization = itemView.findViewById(R.id.tvSpecialization);
             cbSelect = itemView.findViewById(R.id.cbSelect);
+            rbSelect = itemView.findViewById(R.id.rbSelect);
             tvStatusMessage = itemView.findViewById(R.id.tvStatusMessage);
             tvDetailedStats = itemView.findViewById(R.id.tvDetailedStats);
             pbTaskProgress = itemView.findViewById(R.id.pbTaskProgress);

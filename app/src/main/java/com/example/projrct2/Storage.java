@@ -16,6 +16,7 @@ public class Storage {
     private Medbay medbay;
     
     private int totalDeaths = 0;
+    private int recruitsThisRound = 0;
 
     private Storage() {
         this.allMembers = new HashMap<>();
@@ -36,6 +37,15 @@ public class Storage {
     public void recruitMember(CrewMember member) {
         allMembers.put(member.getId(), member);
         quarters.addCrewMember(member);
+        recruitsThisRound++;
+    }
+
+    public int getRecruitsThisRound() {
+        return recruitsThisRound;
+    }
+
+    public void resetRecruitsThisRound() {
+        recruitsThisRound = 0;
     }
 
     // Moving Logic
@@ -86,6 +96,7 @@ public class Storage {
 
     public void onMissionFinished(boolean isVictory) {
         int currentMissions = MissonControl.getTotalColonyMissions();
+        resetRecruitsThisRound();
 
         // Check mission crew
         List<CrewMember> missionCrew = new ArrayList<>(missionControl.getCrewMembers());
@@ -141,6 +152,7 @@ public class Storage {
         missionControl.getCrewMembers().clear();
         medbay.getCrewMembers().clear();
         totalDeaths = 0;
+        recruitsThisRound = 0;
     }
 
     public void loadGameState(GameState state) {

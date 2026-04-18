@@ -22,6 +22,32 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
+        <CheckBox
+            android:id="@+id/cbSelect"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="-12dp"
+            android:layout_marginEnd="-12dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <RadioButton
+            android:id="@+id/rbSelect"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="-12dp"
+            android:layout_marginEnd="-12dp"
+            android:visibility="gone"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <androidx.constraintlayout.widget.Barrier
+            android:id="@+id/barrier_selection"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:barrierDirection="start"
+            app:constraint_referenced_ids="cbSelect,rbSelect" />
+
         <TextView
             android:id="@+id/tvName"
             android:layout_width="0dp"
@@ -31,7 +57,7 @@
             android:text="Name"
             android:textSize="18sp"
             android:textStyle="bold"
-            app:layout_constraintEnd_toStartOf="@+id/cbSelect"
+            app:layout_constraintEnd_toStartOf="@+id/barrier_selection"
             app:layout_constraintStart_toEndOf="@+id/ivCrewImage"
             app:layout_constraintTop_toTopOf="parent" />
 
@@ -42,7 +68,7 @@
             android:layout_marginTop="4dp"
             android:text="HP: 100/100 | Energy: 100/100"
             android:textSize="14sp"
-            app:layout_constraintEnd_toStartOf="@+id/cbSelect"
+            app:layout_constraintEnd_toStartOf="@+id/barrier_selection"
             app:layout_constraintStart_toStartOf="@+id/tvName"
             app:layout_constraintTop_toBottomOf="@+id/tvName" />
 
@@ -55,7 +81,7 @@
             android:textSize="14sp"
             android:textColor="#FF9800"
             android:textStyle="bold"
-            app:layout_constraintEnd_toStartOf="@+id/cbSelect"
+            app:layout_constraintEnd_toStartOf="@+id/barrier_selection"
             app:layout_constraintStart_toStartOf="@+id/tvName"
             app:layout_constraintTop_toBottomOf="@+id/tvStats" />
 
@@ -66,7 +92,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
             android:visibility="gone"
-            app:layout_constraintEnd_toStartOf="@+id/cbSelect"
+            app:layout_constraintEnd_toStartOf="@+id/barrier_selection"
             app:layout_constraintStart_toStartOf="@+id/tvName"
             app:layout_constraintTop_toBottomOf="@+id/tvPower">
 
@@ -96,7 +122,7 @@
             android:layout_height="wrap_content"
             android:progressTint="#FF0000"
             android:visibility="gone"
-            app:layout_constraintEnd_toStartOf="@+id/cbSelect"
+            app:layout_constraintEnd_toStartOf="@+id/barrier_selection"
             app:layout_constraintStart_toStartOf="@+id/tvName"
             app:layout_constraintTop_toBottomOf="@+id/clHPLabels" />
 
@@ -107,7 +133,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
             android:visibility="gone"
-            app:layout_constraintEnd_toStartOf="@+id/cbSelect"
+            app:layout_constraintEnd_toStartOf="@+id/barrier_selection"
             app:layout_constraintStart_toStartOf="@+id/tvName"
             app:layout_constraintTop_toBottomOf="@+id/pbHP">
 
@@ -137,7 +163,7 @@
             android:layout_height="wrap_content"
             android:progressTint="#009DFF"
             android:visibility="gone"
-            app:layout_constraintEnd_toStartOf="@+id/cbSelect"
+            app:layout_constraintEnd_toStartOf="@+id/barrier_selection"
             app:layout_constraintStart_toStartOf="@+id/tvName"
             app:layout_constraintTop_toBottomOf="@+id/clEnergyLabels" />
 
@@ -149,17 +175,9 @@
             android:text="Specialization: Soldier"
             android:textSize="12sp"
             android:textColor="#757575"
-            app:layout_constraintEnd_toStartOf="@+id/cbSelect"
+            app:layout_constraintEnd_toStartOf="@+id/barrier_selection"
             app:layout_constraintStart_toStartOf="@+id/tvName"
             app:layout_constraintTop_toBottomOf="@+id/pbEnergy" />
-
-        <CheckBox
-            android:id="@+id/cbSelect"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
 
         <!-- New sections for Medbay/Training -->
         <LinearLayout
@@ -171,7 +189,7 @@
             android:layout_marginTop="5dp"
             app:layout_constraintTop_toBottomOf="@id/tvSpecialization"
             app:layout_constraintStart_toStartOf="@id/tvName"
-            app:layout_constraintEnd_toStartOf="@id/cbSelect">
+            app:layout_constraintEnd_toStartOf="@+id/barrier_selection">
 
             <TextView
                 android:id="@+id/tvStatusMessage"
