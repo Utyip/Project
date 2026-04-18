@@ -35,7 +35,9 @@ public class Soldier extends CrewMember {
         );
     }
     public void powerStrike(Threat threat) {
-        threat.hp -= 10;
+        // Bigger attack
+        double damage = (getPower() * getSkillLevel()) / 5.0; // Double the normal attack roughly
+        threat.hp = Math.max(0, threat.getHp() - damage);
     }
 
 }

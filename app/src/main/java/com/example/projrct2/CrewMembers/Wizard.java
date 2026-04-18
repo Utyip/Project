@@ -36,8 +36,11 @@ public class Wizard extends CrewMember {
         );
     }
 
-    public void weakenThreat(Threat threat) {
-        threat.power =- 6;
+    public void freeze(Threat threat) {
+        threat.skipTurns = 2;
     }
 
+    public void weakenThreat(Threat threat) {
+        threat.power -= 6;
+    }
 }

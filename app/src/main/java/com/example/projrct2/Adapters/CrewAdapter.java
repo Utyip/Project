@@ -1,5 +1,7 @@
 package com.example.projrct2.Adapters;
 
+import android.os.Handler;
+import android.os.Looper;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -32,8 +34,19 @@ public class CrewAdapter extends RecyclerView.Adapter<CrewAdapter.CrewViewHolder
 
     private List<CrewMember> crewList;
     private Set<CrewMember> selectedMembers = new HashSet<>();
+    private Set<Integer> flashingMemberIds = new HashSet<>();
     private String pageType = PAGE_QUARTERS;
     private int maxSelection = -1;
+    private OnMemberSelectedListener listener;
+    private boolean isTargetSelection = false;
+
+    public interface OnMemberSelectedListener {
+        void onMemberSelected(CrewMember member, boolean isSelected);
+    }
+
+    public void setOnMemberSelectedListener(OnMemberSelectedListener listener) {
+        this.listener = listener;
+    }
 
     public CrewAdapter(List<CrewMember> crewList) {
         this.crewList = crewList;
@@ -48,6 +61,32 @@ public class CrewAdapter extends RecyclerView.Adapter<CrewAdapter.CrewViewHolder
         this.maxSelection = maxSelection;
     }
 
+    public void setTargetSelection(boolean isTargetSelection) {
+        this.isTargetSelection = isTargetSelection;
+    }
+
+    public void flashDamage(int memberId) {
+        flashingMemberIds.add(memberId);
+        notifyDataSetChanged();
+        new Handler(Looper.getMainLooper()).postDelayed(() -> {
+            flashingMemberIds.remove(memberId);
+            notifyDataSetChanged();
+        }, 600);
+    }
+
+    public void flashDamageMultiple(List<CrewMember> members) {
+        for (CrewMember m : members) {
+            flashingMemberIds.add(m.getId());
+        }
+        notifyDataSetChanged();
+        new Handler(Looper.getMainLooper()).postDelayed(() -> {
+            for (CrewMember m : members) {
+                flashingMemberIds.remove(m.getId());
+            }
+            notifyDataSetChanged();
+        }, 600);
+    }
+
     @NonNull
     @Override
     public CrewViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
@@ -60,6 +99,9 @@ public class CrewAdapter extends RecyclerView.Adapter<CrewAdapter.CrewViewHolder
         CrewMember member = crewList.get(position);
         holder.tvName.setText(member.getName());
         holder.tvSpecialization.setText("Class: " + member.getSpecialization());
+        
+        // Display Power
+        holder.tvPower.setText(String.format("Power: %.0f", member.getPower()));
         
         // Set Image based on specialization
         int imageResId = R.drawable.ic_launcher_background;
@@ -77,9 +119,15 @@ public class CrewAdapter extends RecyclerView.Adapter<CrewAdapter.CrewViewHolder
                 member.getHp(), member.getMaxHP(), member.getEnergy(), member.getMaxEnergy()));
 
         // Check if member is fallen (HP <= 0)
-        //AI was used to check if member is fallen and set the ui changes accordingly
         boolean isFallen = member.getHp() <= 0;
         holder.itemView.setAlpha(isFallen ? 0.5f : 1.0f);
+
+        // Individual Damage Flash
+        if (flashingMemberIds.contains(member.getId())) {
+            holder.damageOverlay.setVisibility(View.VISIBLE);
+        } else {
+            holder.damageOverlay.setVisibility(View.GONE);
+        }
 
         // Reset visibility
         holder.cbSelect.setVisibility(View.GONE);
@@ -94,28 +142,35 @@ public class CrewAdapter extends RecyclerView.Adapter<CrewAdapter.CrewViewHolder
 
         int totalMissions = MissonControl.getTotalColonyMissions();
 
-        if (PAGE_QUARTERS.equals(pageType) || PAGE_MISSION.equals(pageType)) {
-            // Only show checkbox if they are not fallen
-            if (!isFallen) {
-                holder.cbSelect.setVisibility(View.VISIBLE);
-                holder.cbSelect.setOnCheckedChangeListener(null);
-                holder.cbSelect.setChecked(selectedMembers.contains(member));
+        if (PAGE_QUARTERS.equals(pageType) || PAGE_MISSION.equals(pageType) || PAGE_FIGHT.equals(pageType)) {
+            holder.cbSelect.setVisibility(View.VISIBLE);
+            holder.cbSelect.setOnCheckedChangeListener(null);
+            holder.cbSelect.setChecked(selectedMembers.contains(member));
 
-                holder.cbSelect.setOnClickListener(v -> {
-                    boolean isChecked = holder.cbSelect.isChecked();
-                    if (isChecked) {
-                        if (maxSelection > 0 && selectedMembers.size() >= maxSelection) {
-                            holder.cbSelect.setChecked(false);
-                            Toast.makeText(v.getContext(), "Limit reached! Only " + maxSelection + " can be selected.", Toast.LENGTH_SHORT).show();
-                        } else {
-                            selectedMembers.add(member);
-                        }
-                    } else {
-                        selectedMembers.remove(member);
-                    }
-                });
+            if (PAGE_FIGHT.equals(pageType) && isFallen && !isTargetSelection) {
+                holder.cbSelect.setEnabled(false);
+            } else {
+                holder.cbSelect.setEnabled(true);
             }
-        } else if (PAGE_MEDBAY.equals(pageType)) {
+
+            holder.cbSelect.setOnClickListener(v -> {
+                boolean isChecked = holder.cbSelect.isChecked();
+                if (isChecked) {
+                    if (maxSelection > 0 && selectedMembers.size() >= maxSelection) {
+                        holder.cbSelect.setChecked(false);
+                        Toast.makeText(v.getContext(), "Limit reached!", Toast.LENGTH_SHORT).show();
+                    } else {
+                        selectedMembers.add(member);
+                        if (listener != null) listener.onMemberSelected(member, true);
+                    }
+                } else {
+                    selectedMembers.remove(member);
+                    if (listener != null) listener.onMemberSelected(member, false);
+                }
+            });
+        }
+
+        if (PAGE_MEDBAY.equals(pageType)) {
             holder.llProgressSection.setVisibility(View.VISIBLE);
             int remaining = member.getPause() - totalMissions;
             holder.tvStatusMessage.setText("Healing: " + Math.max(0, remaining) + " rounds left");
@@ -166,27 +221,6 @@ public class CrewAdapter extends RecyclerView.Adapter<CrewAdapter.CrewViewHolder
             holder.pbEnergy.setProgress((int) member.getEnergy());
             holder.tvCurrentEnergy.setText("Energy: " + (int)member.getEnergy());
             holder.tvMaxEnergy.setText(String.valueOf((int)member.getMaxEnergy()));
-
-            // Only show checkbox if they are not fallen
-            if (!isFallen) {
-                holder.cbSelect.setVisibility(View.VISIBLE);
-                holder.cbSelect.setOnCheckedChangeListener(null);
-                holder.cbSelect.setChecked(selectedMembers.contains(member));
-
-                holder.cbSelect.setOnClickListener(v -> {
-                    boolean isChecked = holder.cbSelect.isChecked();
-                    if (isChecked) {
-                        if (maxSelection > 0 && selectedMembers.size() >= maxSelection) {
-                            holder.cbSelect.setChecked(false);
-                            Toast.makeText(v.getContext(), "Limit reached! Only 1 can be selected.", Toast.LENGTH_SHORT).show();
-                        } else {
-                            selectedMembers.add(member);
-                        }
-                    } else {
-                        selectedMembers.remove(member);
-                    }
-                });
-            }
         }
     }
 
@@ -199,18 +233,24 @@ public class CrewAdapter extends RecyclerView.Adapter<CrewAdapter.CrewViewHolder
         return new ArrayList<>(selectedMembers);
     }
 
+    public void clearSelection() {
+        selectedMembers.clear();
+        notifyDataSetChanged();
+    }
+
     public static class CrewViewHolder extends RecyclerView.ViewHolder {
-        TextView tvName, tvStats, tvSpecialization, tvStatusMessage, tvDetailedStats;
+        TextView tvName, tvStats, tvPower, tvSpecialization, tvStatusMessage, tvDetailedStats;
         TextView tvCurrentHP, tvMaxHP, tvCurrentEnergy, tvMaxEnergy;
         CheckBox cbSelect;
         ProgressBar pbTaskProgress, pbHP, pbEnergy;
-        View llProgressSection, clHPLabels, clEnergyLabels;
+        View llProgressSection, clHPLabels, clEnergyLabels, damageOverlay;
         ImageView ivCrewImage;
 
         public CrewViewHolder(@NonNull View itemView) {
             super(itemView);
             tvName = itemView.findViewById(R.id.tvName);
             tvStats = itemView.findViewById(R.id.tvStats);
+            tvPower = itemView.findViewById(R.id.tvPower);
             tvSpecialization = itemView.findViewById(R.id.tvSpecialization);
             cbSelect = itemView.findViewById(R.id.cbSelect);
             tvStatusMessage = itemView.findViewById(R.id.tvStatusMessage);
@@ -228,6 +268,7 @@ public class CrewAdapter extends RecyclerView.Adapter<CrewAdapter.CrewViewHolder
 
             llProgressSection = itemView.findViewById(R.id.llProgressSection);
             ivCrewImage = itemView.findViewById(R.id.ivCrewImage);
+            damageOverlay = itemView.findViewById(R.id.damageOverlay);
         }
     }
 }

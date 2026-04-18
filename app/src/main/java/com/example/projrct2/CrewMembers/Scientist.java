@@ -6,6 +6,8 @@ import java.util.Random;
 
 public class Scientist extends CrewMember {
 
+    private int specialUsesRemaining = 1; // Default once per fight
+
     public Scientist(int id, String name, String specialization, String status, int skillLevel, int experienceLevel, double maxEnergy, double energy, double maxHP, double hp, int resilience, double power, int missionCompleted, int victories, int trainingSessionsTaken, double maxPower,int pause) {
         super(id, name, specialization, status, skillLevel, experienceLevel, maxEnergy, energy, maxHP, hp, resilience, power, missionCompleted, victories, trainingSessionsTaken, maxPower, pause);
     }
@@ -36,9 +38,24 @@ public class Scientist extends CrewMember {
         );
     }
 
+    public int getSpecialUsesRemaining() {
+        return specialUsesRemaining;
+    }
+
+    public void setSpecialUsesRemaining(int specialUsesRemaining) {
+        this.specialUsesRemaining = specialUsesRemaining;
+    }
+
+    public void scan(Threat threat) {
+        if (specialUsesRemaining > 0) {
+            threat.hp -= threat.getHp() * 0.30;
+            threat.energy -= threat.getEnergy() * 0.30;
+            specialUsesRemaining--;
+        }
+    }
 
     public void analyze(Threat threat) {
-        // Scientist can weaken a threat
+        // Keeping this for compatibility if needed, but scan is the requested one
         threat.hp -= 6;
         threat.energy -= 5;
         threat.power -= 3;

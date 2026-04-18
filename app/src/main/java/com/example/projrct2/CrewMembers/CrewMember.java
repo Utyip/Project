@@ -109,4 +109,8 @@ public abstract class CrewMember implements Serializable {
         this.hp = maxHP;
         this.energy = maxEnergy;
     }
+
+    public double getMaxPower() {
+        return maxPower;
+    }
 }
